@@ -1,0 +1,41 @@
+---
+---
+
+<section class="section-padding bg-valle-dark">
+  <div class="container-custom">
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <h2 class="font-serif font-bold text-4xl md:text-5xl mb-4 text-white">
+        Los 12 Productores
+      </h2>
+      <p class="text-xl text-stone-300">
+        Unidos por la calidad
+      </p>
+    </div>
+
+    <!-- Producers Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+      {Array.from({ length: 12 }, (_, i) => (
+        <div class="group cursor-default">
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 transition-all duration-300 hover:bg-white/15 hover:scale-105">
+            <div class="w-20 h-20 mx-auto mb-4 bg-cereza-primary/20 rounded-full flex items-center justify-center">
+              <svg class="w-10 h-10 text-cereza-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+              </svg>
+            </div>
+            <div class="text-center text-white text-sm font-medium">
+              Productor {i + 1}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom Text -->
+    <div class="mt-16 text-center max-w-3xl mx-auto">
+      <p class="text-stone-300 text-lg italic">
+        "Cada uno aporta su experiencia, su trabajo y su compromiso. Juntos, hacemos posible que las cerezas del Valle del Chubut lleguen al mundo."
+      </p>
+    </div>
+  </div>
+</section>

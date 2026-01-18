@@ -1,0 +1,107 @@
+---
+const imagenes = [
+  '/carrusel mini/carrmini1.jpg',
+  '/carrusel mini/carrmini2.jpg',
+  '/carrusel mini/carrmini3.jpg',
+  '/carrusel mini/carrmini4.jpg',
+  '/carrusel mini/carrmini5.jpg',
+];
+---
+
+<section class="section-padding bg-stone-50">
+  <div class="container-custom">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <!-- Image Carousel -->
+      <div class="relative">
+        <div class="rounded-2xl shadow-2xl overflow-hidden relative h-[400px] md:h-[500px] bg-valle-primary" id="identidad-carousel">
+          {imagenes.map((img, index) => (
+            <img 
+              src={img}
+              alt={`Valle del Chubut ${index + 1}`}
+              class={`absolute inset-0 w-full h-full object-contain transition-opacity duration-700 ${index === 0 ? 'opacity-100' : 'opacity-0'}`}
+              data-carousel-img={index}
+            />
+          ))}
+          
+          <!-- Indicadores -->
+          <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+            {imagenes.map((_, index) => (
+              <button
+                class={`w-2 h-2 rounded-full transition-all ${index === 0 ? 'bg-white w-6' : 'bg-white/50'}`}
+                data-indicator={index}
+                aria-label={`Ir a imagen ${index + 1}`}
+              />
+            ))}
+          </div>
+        </div>
+        
+        <div class="absolute -bottom-6 -right-6 bg-cereza-primary text-white p-6 rounded-xl shadow-xl">
+          <div class="text-sm">Desde el año</div>
+            <div class="font-serif font-bold text-3xl">2000</div>
+          
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div>
+        <h2 class="font-serif font-bold text-4xl md:text-5xl mb-6 text-stone-900">
+          Trelew es paciencia, raíces profundas y mirada al futuro
+        </h2>
+        <p class="text-lg text-stone-600 leading-relaxed">
+          Así trabajamos en Puente Colgante: con el corazón en la tierra y los ojos en el mundo.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const carousel = document.getElementById('identidad-carousel');
+  const images = carousel?.querySelectorAll('[data-carousel-img]');
+  const indicators = carousel?.querySelectorAll('[data-indicator]');
+  let currentIndex = 0;
+  const intervalTime = 4000; // 4 segundos
+
+  function showImage(index: number) {
+    if (!images || !indicators) return;
+
+    // Ocultar todas las imágenes
+    images.forEach(img => {
+      img.classList.remove('opacity-100');
+      img.classList.add('opacity-0');
+    });
+
+    // Mostrar imagen actual
+    images[index].classList.remove('opacity-0');
+    images[index].classList.add('opacity-100');
+
+    // Actualizar indicadores
+    indicators.forEach((indicator, i) => {
+      if (i === index) {
+        indicator.classList.add('bg-white', 'w-6');
+        indicator.classList.remove('bg-white/50');
+      } else {
+        indicator.classList.remove('bg-white', 'w-6');
+        indicator.classList.add('bg-white/50');
+      }
+    });
+  }
+
+  function nextImage() {
+    currentIndex = (currentIndex + 1) % (images?.length || 1);
+    showImage(currentIndex);
+  }
+
+  // Click en indicadores
+  indicators?.forEach((indicator, index) => {
+    indicator.addEventListener('click', () => {
+      currentIndex = index;
+      showImage(currentIndex);
+    });
+  });
+
+  // Auto-avance
+  if (images && images.length > 1) {
+    setInterval(nextImage, intervalTime);
+  }
+</script>

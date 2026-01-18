@@ -1,0 +1,120 @@
+---
+const mediaItems = [
+  { type: 'image', src: '/cerezas/cer1.jpg', alt: 'Chacra Puente Colgante' },
+  { type: 'video', src: '/videos/vidcer1.mp4' },
+  { type: 'image', src: '/cerezas/cer2.jpg', alt: 'Cerezas del Valle' },
+   { type: 'image', src: '/cerezas/cer5.jpg', alt: 'Valle del Chubut' }, 
+  { type: 'video', src: '/videos/vidcer3.mp4' },
+   { type: 'image', src: '/cerezas/cer3.jpg', alt: 'Valle del Chubut' },
+  { type: 'image', src: '/cerezas/cer4.jpg', alt: 'Cerezas Premium' },
+];
+---
+
+<section class="relative h-screen flex items-center justify-center overflow-hidden">
+  <!-- Background Carousel -->
+  <div class="absolute inset-0 z-0" id="hero-carousel">
+    {mediaItems.map((item, index) => (
+      item.type === 'image' ? (
+        <div 
+          class={`absolute inset-0 transition-opacity duration-1000 ${index === 0 ? 'opacity-100' : 'opacity-0'}`}
+          data-carousel-item={index}
+        >
+          <img 
+            src={item.src}
+            alt={item.alt}
+            class="w-full h-full object-cover"
+            loading={index === 0 ? 'eager' : 'lazy'}
+          />
+        </div>
+      ) : (
+        <div 
+          class={`absolute inset-0 transition-opacity duration-1000 ${index === 0 ? 'opacity-100' : 'opacity-0'}`}
+          data-carousel-item={index}
+        >
+          <video 
+            src={item.src}
+            class="w-full h-full object-cover"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload={index === 0 ? 'auto' : 'none'}
+          />
+        </div>
+      )
+    ))}
+    
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-stone-900/80 via-stone-900/70 to-stone-900/80"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 container-custom text-center text-white">
+    <!-- Main Heading -->
+    <h1 class="font-serif font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-6 leading-tight">
+      Las cerezas más ricas
+      <span class="block mt-2">
+        <span class="bg-gradient-to-r from-cereza-primary via-red-600 to-cereza-primary bg-clip-text text-transparent">
+          del mundo
+        </span>
+      </span>
+      <span class="block mt-2">nacen en Trelew</span>
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="text-xl md:text-2xl text-stone-300 mb-12 max-w-2xl mx-auto">
+      Del Valle del Chubut a tu mesa y al mundo
+    </p>
+
+    <!-- CTA Buttons -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="/nosotros" class="btn-primary">
+        Conocé nuestra historia
+      </a>
+      <a href="#puntos-venta" class="btn-secondary">
+        Puntos de venta
+      </a>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <svg class="w-6 h-6 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Carousel functionality
+  const carousel = document.getElementById('hero-carousel');
+  const items = carousel?.querySelectorAll('[data-carousel-item]');
+  let currentIndex = 0;
+  const intervalTime = 5000; // 5 segundos por item
+
+  function showNextItem() {
+    if (!items) return;
+    
+    // Ocultar item actual
+    items[currentIndex].classList.remove('opacity-100');
+    items[currentIndex].classList.add('opacity-0');
+    
+    // Calcular siguiente índice
+    currentIndex = (currentIndex + 1) % items.length;
+    
+    // Mostrar siguiente item
+    items[currentIndex].classList.remove('opacity-0');
+    items[currentIndex].classList.add('opacity-100');
+    
+    // Si es un video, reproducirlo
+    const video = items[currentIndex].querySelector('video');
+    if (video) {
+      video.play();
+    }
+  }
+
+  // Iniciar carrusel automático
+  if (items && items.length > 1) {
+    setInterval(showNextItem, intervalTime);
+  }
+</script>
