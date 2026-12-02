@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import chococereza from '../../assets/fotos/chococereza.jpg';
+import type { IconName } from '../../data/icons';
+import { SITE, whatsappLink } from '../../data/site';
+
+const wa = whatsappLink('Hola! Quiero hacer un pedido de ChocoCerezas 🍒🍫');
+const pedido = wa || SITE.instagramDM;
+
+const detalles: { icon: IconName; titulo: string; texto: string }[] = [
+  { icon: 'cherry', titulo: 'Cereza seleccionada', texto: 'De nuestra propia chacra' },
+  { icon: 'heart', titulo: 'Chocolate con leche', texto: 'Con un corazón que explota de sabor' },
+  { icon: 'truck', titulo: 'Envíos a domicilio', texto: 'Hacé tu pedido por mensaje' },
+];
+---
+
+<section id="chococerezas" class="section-padding relative overflow-hidden bg-crema">
+  <div class="container-custom grid items-center gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+    <!-- Imagen -->
+    <div class="reveal relative mx-auto w-full max-w-md lg:max-w-none">
+      <div class="absolute -inset-4 -z-0 rotate-[-3deg] rounded-[2.5rem] bg-cereza-primary/10 sm:-inset-6" aria-hidden="true"></div>
+      <Image
+        src={chococereza}
+        alt="ChocoCereza: cereza bañada en chocolate con leche, cortada al medio"
+        widths={[480, 720, 1080]}
+        sizes="(min-width: 1024px) 34rem, 90vw"
+        class="relative aspect-[4/5] w-full rounded-[2rem] object-cover shadow-[0_40px_80px_-30px_rgb(43_10_17/0.6)]"
+      />
+      <span class="absolute -bottom-5 right-6 inline-flex items-center gap-2 rounded-full bg-tinta px-4 py-2.5 text-sm font-semibold text-white shadow-xl">
+        <Icon name="truck" class="size-4 text-cereza-light" /> Envíos a domicilio
+      </span>
+    </div>
+
+    <!-- Texto -->
+    <div class="reveal" style="--delay:120ms">
+      <p class="eyebrow mb-5">ChocoCerezas</p>
+      <h2 class="heading-2 text-tinta">
+        Una cereza. Una capa de chocolate. <em class="italic text-cereza-primary">Y adentro… pura intensidad.</em>
+      </h2>
+      <p class="mt-6 text-lg leading-relaxed text-tinta/75 text-pretty">
+        Así son nuestras ChocoCerezas: cereza seleccionada, bañada en chocolate con leche, con un corazón que explota de sabor.
+      </p>
+      <p class="mt-4 font-serif text-xl italic text-tinta">Si vas a darte un gusto, que sea uno de verdad.</p>
+
+      <ul class="mt-9 grid gap-3 sm:grid-cols-3">
+        {
+          detalles.map((d) => (
+            <li class="flex gap-3 rounded-2xl bg-premium p-4 sm:block">
+              <span class="grid size-10 shrink-0 place-items-center rounded-full bg-cereza-primary/10 text-cereza-primary">
+                <Icon name={d.icon} class="size-5" />
+              </span>
+              <span class="sm:mt-3 sm:block">
+                <strong class="block text-sm text-tinta">{d.titulo}</strong>
+                <span class="text-sm text-tinta/60">{d.texto}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <a href={pedido} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <Icon name={wa ? 'whatsapp' : 'instagram'} class="size-5" /> Hacé tu pedido por mensaje
+        </a>
+        <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          Ver en Instagram <Icon name="arrowUpRight" class="size-4" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -4,17 +4,56 @@ import Icon from '../ui/Icon.astro';
 import cerezaAbierta from '../../assets/fotos/cereza-abierta.jpg';
 import { SITE, aniosTrayectoria, enTemporada, etiquetaTemporada } from '../../data/site';
 
+interface Props {
+  /**
+   * 'mitad'    → en desktop el video ocupa toda la mitad derecha (de arriba a abajo).
+   * 'completo' → el video es el fondo de todo el hero.
+   * En mobile, las dos variantes muestran el video de fondo completo.
+   */
+  variante?: 'mitad' | 'completo';
+}
+
+const { variante = 'mitad' } = Astro.props;
+const completo = variante === 'completo';
 const activa = enTemporada();
 const temporada = etiquetaTemporada();
 ---
 
-<section class="hero relative isolate overflow-hidden bg-vino text-white grain">
-  <!-- Brillo de fondo (desktop) -->
-  <div class="hero-glow pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+<section class="hero relative isolate overflow-hidden bg-vino text-white" data-variante={variante}>
+  <!-- Video de fondo -->
+  <div class:list={['absolute inset-0 -z-10', !completo && 'lg:left-1/2']}>
+    <video
+      class="h-full w-full object-cover"
+      src="/videos/hero-chacra.mp4"
+      poster="/videos/hero-chacra.jpg"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      data-inview
+      aria-hidden="true"
+    ></video>
 
-  <div class="container-custom grid min-h-[100svh] items-end gap-14 pb-14 pt-32 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:pb-20 lg:pt-36">
-    <!-- Texto -->
-    <div class="relative z-10 max-w-2xl">
+    <!-- Overlays -->
+    <div class:list={['absolute inset-0 bg-gradient-to-t from-vino via-vino/80 to-vino/60', !completo && 'lg:hidden', completo && 'lg:bg-gradient-to-r lg:from-vino lg:via-vino/75 lg:to-vino/15']}></div>
+    {completo && <div class="absolute inset-x-0 bottom-0 hidden h-1/3 bg-gradient-to-t from-vino/90 to-transparent lg:block" />}
+    {
+      !completo && (
+        <>
+          <div class="absolute inset-y-0 left-0 hidden w-48 bg-gradient-to-r from-vino via-vino/40 to-transparent lg:block" />
+          <div class="absolute inset-x-0 top-0 hidden h-44 bg-gradient-to-b from-black/55 to-transparent lg:block" />
+          <div class="absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-black/45 to-transparent lg:block" />
+        </>
+      )
+    }
+  </div>
+
+  {!completo && <div class="hero-glow pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-1/2 lg:block" aria-hidden="true" />}
+  <div class="grain pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <div class="container-custom grid min-h-[100svh] items-end pb-14 pt-32 lg:items-center lg:pb-20 lg:pt-36">
+    <div class:list={['relative max-w-2xl', !completo && 'lg:w-1/2 lg:max-w-none lg:pr-14']}>
       <div class="anim-in mb-6 flex flex-wrap items-center gap-3" style="--delay:80ms">
         <span
           data-temporada="activa"
@@ -35,11 +74,11 @@ const temporada = etiquetaTemporada();
 
       <p class="anim-in eyebrow eyebrow-dark mb-5" style="--delay:160ms">Valle del Chubut · Desde {SITE.fundacion}</p>
 
-      <h1 class="anim-in heading-display lg:text-wrap" style="--delay:240ms">
+      <h1 class:list={['anim-in heading-display lg:text-wrap', !completo && 'lg:text-[clamp(2.75rem,4.4vw,4.4rem)]']} style="--delay:240ms">
         Las cerezas más ricas <em class="whitespace-nowrap font-semibold text-cereza-light">del mundo</em> nacen en Trelew
       </h1>
 
-      <p class="anim-in mt-6 max-w-xl text-lg leading-relaxed text-white/75 text-pretty sm:text-xl" style="--delay:340ms">
+      <p class="anim-in mt-6 max-w-xl text-lg leading-relaxed text-white/80 text-pretty sm:text-xl" style="--delay:340ms">
         Somos productores familiares del Valle del Chubut. De nuestra chacra a tu mesa y a los mercados de Europa, Asia y
         América.
       </p>
@@ -52,77 +91,57 @@ const temporada = etiquetaTemporada();
         <a href="/nosotros" class="btn btn-ghost-light">Conocé nuestra historia</a>
       </div>
 
-      <dl class="anim-in mt-12 grid max-w-lg grid-cols-3 border-t border-white/15 pt-6" style="--delay:540ms">
-        <div>
-          <dt class="text-xs uppercase tracking-[0.14em] text-white/55">Productores</dt>
-          <dd class="mt-1 font-serif text-3xl font-bold">12</dd>
+      <dl class="anim-in mt-12 grid lg:mt-10 max-w-lg grid-cols-3 border-t border-white/15 pt-6" style="--delay:540ms">
+        <div class="flex flex-col-reverse">
+          <dt class="mt-1 text-[0.65rem] uppercase tracking-[0.1em] text-white/60 sm:text-xs sm:tracking-[0.14em]">Productores</dt>
+          <dd class="font-serif text-3xl font-bold">12</dd>
         </div>
-        <div class="border-l border-white/15 pl-5">
-          <dt class="text-xs uppercase tracking-[0.14em] text-white/55">Continentes</dt>
-          <dd class="mt-1 font-serif text-3xl font-bold">3</dd>
+        <div class="flex flex-col-reverse border-l border-white/15 pl-5">
+          <dt class="mt-1 text-[0.65rem] uppercase tracking-[0.1em] text-white/60 sm:text-xs sm:tracking-[0.14em]">Continentes</dt>
+          <dd class="font-serif text-3xl font-bold">3</dd>
         </div>
-        <div class="border-l border-white/15 pl-5">
-          <dt class="text-xs uppercase tracking-[0.14em] text-white/55">Años</dt>
-          <dd class="mt-1 font-serif text-3xl font-bold">+{aniosTrayectoria()}</dd>
+        <div class="flex flex-col-reverse border-l border-white/15 pl-5">
+          <dt class="mt-1 text-[0.65rem] uppercase tracking-[0.1em] text-white/60 sm:text-xs sm:tracking-[0.14em]">Años</dt>
+          <dd class="font-serif text-3xl font-bold">+{aniosTrayectoria()}</dd>
         </div>
       </dl>
     </div>
-
-    <!-- Video: fondo completo en mobile, enmarcado en desktop -->
-    <div class="media max-lg:absolute max-lg:inset-0 max-lg:-z-10 lg:relative lg:justify-self-end">
-      <div class="frame relative h-full w-full overflow-hidden lg:aspect-[4/5] lg:h-auto lg:max-h-[74vh] lg:w-[min(100%,30rem)] lg:rounded-[2rem] lg:shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)]">
-        <video
-          class="h-full w-full object-cover"
-          src="/videos/hero-cerezas.mp4"
-          poster="/videos/hero-cerezas.jpg"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          data-inview
-          aria-hidden="true"
-        ></video>
-        <div class="absolute inset-0 bg-gradient-to-t from-vino via-vino/85 to-vino/60 lg:hidden"></div>
-        <div class="absolute inset-0 hidden ring-1 ring-inset ring-white/10 lg:block lg:rounded-[2rem]"></div>
-      </div>
-
-      <figure
-        class="anim-in absolute -left-14 bottom-12 hidden w-44 rotate-[-5deg] overflow-hidden rounded-2xl shadow-2xl ring-4 ring-vino lg:block"
-        style="--delay:700ms"
-      >
-        <Image src={cerezaAbierta} alt="Cereza abierta recién cosechada" widths={[176, 352]} sizes="176px" class="aspect-[4/5] w-full object-cover" />
-      </figure>
-
-      <div
-        class="anim-in absolute -right-3 top-10 hidden items-center gap-3 rounded-2xl bg-premium px-4 py-3 text-tinta shadow-xl lg:flex"
-        style="--delay:820ms"
-      >
-        <span class="grid size-10 place-items-center rounded-full bg-cereza-primary text-white">
-          <Icon name="globe" class="size-5" />
-        </span>
-        <span class="text-sm leading-tight">
-          <strong class="block">Exportamos</strong>
-          <span class="text-tinta/60">Europa · Asia · América</span>
-        </span>
-      </div>
-    </div>
   </div>
 
-  <a
-    href="#identidad"
-    class="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[0.7rem] uppercase tracking-[0.25em] text-white/60 transition hover:text-white lg:flex"
-    aria-label="Bajar a la siguiente sección"
-  >
-    <span class="scroll-line relative block h-12 w-px overflow-hidden bg-white/20"></span>
-  </a>
+  {
+    !completo && (
+      <>
+        <figure
+          class="anim-in absolute bottom-12 left-[calc(50%+2.5rem)] hidden w-40 rotate-[-5deg] overflow-hidden rounded-2xl shadow-2xl ring-4 ring-white/90 xl:block"
+          style="--delay:700ms"
+        >
+          <Image src={cerezaAbierta} alt="Cereza abierta recién cosechada" widths={[160, 320]} sizes="160px" class="aspect-[4/5] w-full object-cover" />
+        </figure>
+        <p class="anim-in absolute bottom-10 right-8 hidden items-center gap-2 rounded-full bg-black/35 px-4 py-2 text-xs font-medium text-white/90 backdrop-blur lg:flex" style="--delay:800ms">
+          <Icon name="pin" class="size-4 text-cereza-light" /> En la chacra · Valle del Chubut
+        </p>
+      </>
+    )
+  }
+
+  {
+    completo && (
+      <a
+        href="#identidad"
+        class="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-white/60 transition hover:text-white lg:block"
+        aria-label="Bajar a la siguiente sección"
+      >
+        <span class="scroll-line relative block h-12 w-px overflow-hidden bg-white/25" />
+      </a>
+    )
+  }
 </section>
 
 <style>
   .hero-glow {
     background:
-      radial-gradient(60rem 40rem at 85% 30%, rgb(181 0 26 / 0.35), transparent 60%),
-      radial-gradient(40rem 30rem at 10% 90%, rgb(11 97 48 / 0.25), transparent 60%);
+      radial-gradient(40rem 30rem at 90% 30%, rgb(181 0 26 / 0.3), transparent 65%),
+      radial-gradient(30rem 25rem at 0% 100%, rgb(11 97 48 / 0.22), transparent 60%);
   }
   .scroll-line::after {
     content: '';

@@ -47,6 +47,7 @@ export const NAV = [
   { href: '/', label: 'Inicio' },
   { href: '/nosotros', label: 'Nosotros' },
   { href: '/#variedades', label: 'Variedades' },
+  { href: '/#chococerezas', label: 'ChocoCerezas' },
   { href: '/#puntos-venta', label: 'Puntos de venta' },
 ];
 
