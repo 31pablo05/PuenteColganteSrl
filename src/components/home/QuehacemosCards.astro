@@ -1,72 +1,57 @@
 ---
+import Icon from '../ui/Icon.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import type { IconName } from '../../data/icons';
+
+const items: { icon: IconName; titulo: string; texto: string }[] = [
+  {
+    icon: 'sprout',
+    titulo: 'Producción',
+    texto: 'Cultivamos cerezas en el Valle del Chubut cuidando cada etapa: del suelo a la flor y de la flor a la fruta.',
+  },
+  {
+    icon: 'globe',
+    titulo: 'Exportación',
+    texto: 'Junto a productores integrados, nuestra fruta llega a mercados de Europa, Asia y América.',
+  },
+  {
+    icon: 'truck',
+    titulo: 'Venta directa',
+    texto: 'Carros y puntos de venta propios en seis ciudades de la Patagonia, con fruta recién cosechada.',
+  },
+  {
+    icon: 'drop',
+    titulo: 'Compromiso',
+    texto: 'Cuidamos el agua del Río Chubut y la tierra que nos da todo. Sin río no hay valle, ni cosecha, ni futuro.',
+  },
+];
 ---
 
-<section class="section-padding bg-white">
+<section class="section-padding bg-crema">
   <div class="container-custom">
-    <!-- Header -->
-    <div class="text-center mb-16">
-      <h2 class="font-serif font-bold text-4xl md:text-5xl mb-4 text-stone-900">
-        Qué hacemos
-      </h2>
-      <p class="text-xl text-stone-600">
-        Pasión por la tierra, compromiso con el mundo
+    <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <SectionHeading eyebrow="Qué hacemos" title="De la chacra a la mesa, <em class='italic text-cereza-primary'>y al mundo</em>" />
+      <p class="reveal max-w-md text-lg leading-relaxed text-tinta/70 lg:pb-2">
+        Producimos, seleccionamos y distribuimos nuestra propia fruta. Un solo origen, controlado de punta a punta.
       </p>
     </div>
 
-    <!-- Cards Grid -->
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-      <!-- Card 1: Producción -->
-      <div class="bg-stone-50 rounded-2xl p-8 card-hover border-2 border-transparent hover:border-cereza-primary/20">
-        <div class="w-16 h-16 bg-valle-primary rounded-full flex items-center justify-center mb-6">
-          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
-          </svg>
-        </div>
-        <h3 class="font-serif font-bold text-2xl mb-3 text-stone-900">Producción</h3>
-        <p class="text-stone-600 leading-relaxed">
-          Cerezas cultivadas con cuidado y compromiso en el Valle del Chubut
-        </p>
-      </div>
-
-      <!-- Card 2: Exportación -->
-      <div class="bg-stone-50 rounded-2xl p-8 card-hover border-2 border-transparent hover:border-cereza-primary/20">
-        <div class="w-16 h-16 bg-cereza-primary rounded-full flex items-center justify-center mb-6">
-          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-          </svg>
-        </div>
-        <h3 class="font-serif font-bold text-2xl mb-3 text-stone-900">Exportación</h3>
-        <p class="text-stone-600 leading-relaxed">
-          Nuestra fruta llega a Europa, Asia y América
-        </p>
-      </div>
-
-      <!-- Card 3: Distribución -->
-      <div class="bg-stone-50 rounded-2xl p-8 card-hover border-2 border-transparent hover:border-cereza-primary/20">
-        <div class="w-16 h-16 bg-valle-primary rounded-full flex items-center justify-center mb-6">
-          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-          </svg>
-        </div>
-        <h3 class="font-serif font-bold text-2xl mb-3 text-stone-900">Distribución local</h3>
-        <p class="text-stone-600 leading-relaxed">
-          Puntos de venta y food trucks en 7 ciudades de la Patagonia
-        </p>
-      </div>
-
-      <!-- Card 4: Compromiso -->
-      <div class="bg-stone-50 rounded-2xl p-8 card-hover border-2 border-transparent hover:border-cereza-primary/20">
-        <div class="w-16 h-16 bg-cereza-primary rounded-full flex items-center justify-center mb-6">
-          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
-          </svg>
-        </div>
-        <h3 class="font-serif font-bold text-2xl mb-3 text-stone-900">Compromiso</h3>
-        <p class="text-stone-600 leading-relaxed">
-          Cuidado del agua, la tierra y cada etapa del proceso
-        </p>
-      </div>
+    <div class="mt-14 grid gap-px overflow-hidden rounded-3xl bg-tinta/10 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        items.map((item, i) => (
+          <article class="card reveal group relative flex flex-col bg-premium p-8 lg:p-9" style={`--delay:${i * 90}ms`}>
+            <div class="flex items-start justify-between">
+              <span class="grid size-14 place-items-center rounded-2xl bg-crema text-cereza-primary transition-colors duration-300 group-hover:bg-cereza-primary group-hover:text-white">
+                <Icon name={item.icon} class="size-7" />
+              </span>
+              <span class="font-serif text-sm italic text-tinta/35">0{i + 1}</span>
+            </div>
+            <h3 class="heading-3 mt-10 text-tinta">{item.titulo}</h3>
+            <p class="mt-3 leading-relaxed text-tinta/70">{item.texto}</p>
+            <span class="bar absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-cereza-primary transition-transform duration-500 group-hover:scale-x-100" />
+          </article>
+        ))
+      }
     </div>
   </div>
 </section>

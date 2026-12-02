@@ -1,202 +1,212 @@
-import { useState } from 'react';
+import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
+import Icon from '../ui/IconReact';
+import { SITE } from '../../data/site';
 
-interface FormData {
+const TIPOS = [
+  { value: 'distribucion', label: 'Distribución nacional' },
+  { value: 'exportacion', label: 'Exportación' },
+  { value: 'mayorista', label: 'Compra mayorista / comercio' },
+  { value: 'otro', label: 'Otra consulta' },
+];
+
+interface Datos {
   nombre: string;
   email: string;
+  telefono: string;
   empresa: string;
-  pais: string;
+  ubicacion: string;
+  tipo: string;
+  volumen: string;
   mensaje: string;
 }
 
-type FormStatus = 'idle' | 'sending' | 'success' | 'error';
+type Errores = Partial<Record<keyof Datos, string>>;
+type Estado = 'idle' | 'enviando' | 'ok';
+
+const VACIO: Datos = { nombre: '', email: '', telefono: '', empresa: '', ubicacion: '', tipo: 'distribucion', volumen: '', mensaje: '' };
+
+const validar = (d: Datos): Errores => {
+  const e: Errores = {};
+  if (d.nombre.trim().length < 2) e.nombre = 'Ingresá tu nombre.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim())) e.email = 'Ingresá un email válido.';
+  if (d.mensaje.trim().length < 20) e.mensaje = 'Contanos un poco más (mínimo 20 caracteres).';
+  return e;
+};
 
 export default function FormularioDistribuidores() {
-  const [formData, setFormData] = useState<FormData>({
-    nombre: '',
-    email: '',
-    empresa: '',
-    pais: '',
-    mensaje: ''
-  });
+  const [datos, setDatos] = useState<Datos>(VACIO);
+  const [errores, setErrores] = useState<Errores>({});
+  const [estado, setEstado] = useState<Estado>('idle');
 
-  const [status, setStatus] = useState<FormStatus>('idle');
+  // Permite llegar con el tipo preseleccionado: /contacto?tipo=exportacion#formulario
+  useEffect(() => {
+    const tipo = new URLSearchParams(window.location.search).get('tipo');
+    if (tipo && TIPOS.some((t) => t.value === tipo)) setDatos((d) => ({ ...d, tipo }));
+  }, []);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
+    setDatos((d) => ({ ...d, [name]: value }));
+    if (errores[name as keyof Datos]) setErrores((er) => ({ ...er, [name]: undefined }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const armarMensaje = () => {
+    const tipo = TIPOS.find((t) => t.value === datos.tipo)?.label ?? datos.tipo;
+    return [
+      `Consulta comercial — ${tipo}`,
+      '',
+      `Nombre: ${datos.nombre}`,
+      `Email: ${datos.email}`,
+      datos.telefono ? `Teléfono: ${datos.telefono}` : null,
+      datos.empresa ? `Empresa: ${datos.empresa}` : null,
+      datos.ubicacion ? `Ciudad / país: ${datos.ubicacion}` : null,
+      datos.volumen ? `Volumen estimado: ${datos.volumen}` : null,
+      '',
+      datos.mensaje,
+    ]
+      .filter((l) => l !== null)
+      .join('\n');
+  };
+
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setStatus('sending');
+    const err = validar(datos);
+    setErrores(err);
+    if (Object.keys(err).length) {
+      document.getElementById(`f-${Object.keys(err)[0]}`)?.focus();
+      return;
+    }
+    setEstado('enviando');
+    const texto = armarMensaje();
 
-    // Simulate API call (replace with actual EmailJS or backend integration)
-    setTimeout(() => {
-      console.log('Form data:', formData);
-      setStatus('success');
-      
-      // Reset form after success
-      setTimeout(() => {
-        setFormData({
-          nombre: '',
-          email: '',
-          empresa: '',
-          pais: '',
-          mensaje: ''
-        });
-        setStatus('idle');
-      }, 3000);
-    }, 1500);
+    // TODO: reemplazar por Web3Forms / Formspree / Resend cuando el cliente confirme el email.
+    if (SITE.whatsapp) {
+      window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+    } else if (SITE.email) {
+      const asunto = `Consulta comercial — ${TIPOS.find((t) => t.value === datos.tipo)?.label}`;
+      window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(texto)}`;
+    } else {
+      // Modo demo: sin canal configurado todavía.
+      await new Promise((r) => setTimeout(r, 900));
+    }
+    setEstado('ok');
   };
+
+  const campo =
+    'w-full rounded-xl border bg-white px-4 py-3.5 text-tinta placeholder:text-tinta/35 transition focus:border-cereza-primary focus:outline-none focus:ring-4 focus:ring-cereza-primary/10';
+  const borde = (k: keyof Datos) => (errores[k] ? 'border-cereza-primary' : 'border-tinta/15');
+  const label = 'mb-2 block text-sm font-semibold text-tinta';
+
+  if (estado === 'ok') {
+    return (
+      <div className="flex min-h-[32rem] flex-col items-center justify-center rounded-[2rem] bg-white p-8 text-center shadow-[0_30px_60px_-30px_rgb(31_20_22/0.35)] sm:p-12">
+        <span className="grid size-16 place-items-center rounded-full bg-valle-primary text-white">
+          <Icon name="check" className="size-8" strokeWidth={2} />
+        </span>
+        <h3 className="mt-6 font-serif text-3xl font-bold text-tinta">¡Gracias, {datos.nombre.split(' ')[0]}!</h3>
+        <p className="mt-3 max-w-sm leading-relaxed text-tinta/70">
+          Recibimos tu consulta. Te vamos a responder a <strong className="text-tinta">{datos.email}</strong> a la brevedad.
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            setDatos(VACIO);
+            setEstado('idle');
+          }}
+          className="btn btn-outline mt-8"
+        >
+          Enviar otra consulta
+        </button>
+      </div>
+    );
+  }
 
   return (
-    <div>
-      <h2 className="font-serif font-bold text-3xl mb-4 text-stone-900">
-        Para Distribuidores y Exportación
-      </h2>
-      <p className="text-stone-600 mb-8">
-        Si estás interesado en distribuir nuestras cerezas premium o consultas de exportación, completá el formulario y nos comunicaremos a la brevedad.
+    <div className="rounded-[2rem] bg-white p-6 shadow-[0_30px_60px_-30px_rgb(31_20_22/0.35)] sm:p-10">
+      <p className="eyebrow mb-4">Distribuidores y exportación</p>
+      <h2 className="font-serif text-3xl font-bold leading-tight text-tinta">Consulta comercial</h2>
+      <p className="mt-3 leading-relaxed text-tinta/70">
+        Contanos qué necesitás y te respondemos con disponibilidad, calibres y condiciones para la temporada.
       </p>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Nombre */}
+      <form onSubmit={onSubmit} noValidate className="mt-8 grid gap-5 sm:grid-cols-2">
+        <fieldset className="sm:col-span-2">
+          <legend className={label}>Tipo de consulta</legend>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {TIPOS.map((t) => (
+              <label
+                key={t.value}
+                className={`flex cursor-pointer items-center justify-center rounded-xl border px-3 py-3 text-center text-sm font-medium leading-tight transition ${
+                  datos.tipo === t.value
+                    ? 'border-cereza-primary bg-cereza-primary/5 text-cereza-primary'
+                    : 'border-tinta/15 text-tinta/70 hover:border-tinta/40'
+                }`}
+              >
+                <input type="radio" name="tipo" value={t.value} checked={datos.tipo === t.value} onChange={onChange} className="sr-only" />
+                {t.label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
         <div>
-          <label htmlFor="nombre" className="block text-sm font-semibold text-stone-700 mb-2">
-            Nombre completo <span className="text-cereza-primary">*</span>
+          <label htmlFor="f-nombre" className={label}>
+            Nombre y apellido <span className="text-cereza-primary">*</span>
           </label>
-          <input
-            type="text"
-            id="nombre"
-            name="nombre"
-            value={formData.nombre}
-            onChange={handleChange}
-            required
-            className="w-full px-4 py-3 border-2 border-stone-200 rounded-xl focus:border-cereza-primary focus:outline-none transition-colors"
-            placeholder="Tu nombre"
-          />
+          <input id="f-nombre" name="nombre" value={datos.nombre} onChange={onChange} autoComplete="name" className={`${campo} ${borde('nombre')}`} aria-invalid={!!errores.nombre} aria-describedby={errores.nombre ? 'e-nombre' : undefined} />
+          {errores.nombre && <p id="e-nombre" className="mt-1.5 text-sm text-cereza-primary">{errores.nombre}</p>}
         </div>
 
-        {/* Email */}
         <div>
-          <label htmlFor="email" className="block text-sm font-semibold text-stone-700 mb-2">
+          <label htmlFor="f-email" className={label}>
             Email <span className="text-cereza-primary">*</span>
           </label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-            className="w-full px-4 py-3 border-2 border-stone-200 rounded-xl focus:border-cereza-primary focus:outline-none transition-colors"
-            placeholder="tu@email.com"
-          />
+          <input id="f-email" name="email" type="email" inputMode="email" value={datos.email} onChange={onChange} autoComplete="email" className={`${campo} ${borde('email')}`} aria-invalid={!!errores.email} aria-describedby={errores.email ? 'e-email' : undefined} />
+          {errores.email && <p id="e-email" className="mt-1.5 text-sm text-cereza-primary">{errores.email}</p>}
         </div>
 
-        {/* Empresa */}
         <div>
-          <label htmlFor="empresa" className="block text-sm font-semibold text-stone-700 mb-2">
-            Empresa
-          </label>
-          <input
-            type="text"
-            id="empresa"
-            name="empresa"
-            value={formData.empresa}
-            onChange={handleChange}
-            className="w-full px-4 py-3 border-2 border-stone-200 rounded-xl focus:border-stone-300 focus:outline-none transition-colors"
-            placeholder="Nombre de tu empresa"
-          />
+          <label htmlFor="f-telefono" className={label}>Teléfono</label>
+          <input id="f-telefono" name="telefono" type="tel" inputMode="tel" value={datos.telefono} onChange={onChange} autoComplete="tel" className={`${campo} ${borde('telefono')}`} />
         </div>
 
-        {/* País */}
         <div>
-          <label htmlFor="pais" className="block text-sm font-semibold text-stone-700 mb-2">
-            País
-          </label>
-          <input
-            type="text"
-            id="pais"
-            name="pais"
-            value={formData.pais}
-            onChange={handleChange}
-            className="w-full px-4 py-3 border-2 border-stone-200 rounded-xl focus:border-stone-300 focus:outline-none transition-colors"
-            placeholder="Tu país"
-          />
+          <label htmlFor="f-empresa" className={label}>Empresa</label>
+          <input id="f-empresa" name="empresa" value={datos.empresa} onChange={onChange} autoComplete="organization" className={`${campo} ${borde('empresa')}`} />
         </div>
 
-        {/* Mensaje */}
         <div>
-          <label htmlFor="mensaje" className="block text-sm font-semibold text-stone-700 mb-2">
+          <label htmlFor="f-ubicacion" className={label}>Ciudad / país</label>
+          <input id="f-ubicacion" name="ubicacion" value={datos.ubicacion} onChange={onChange} placeholder="Ej: Rosario, Argentina" className={`${campo} ${borde('ubicacion')}`} />
+        </div>
+
+        <div>
+          <label htmlFor="f-volumen" className={label}>Volumen estimado</label>
+          <input id="f-volumen" name="volumen" value={datos.volumen} onChange={onChange} placeholder="Ej: 500 kg por semana" className={`${campo} ${borde('volumen')}`} />
+        </div>
+
+        <div className="sm:col-span-2">
+          <label htmlFor="f-mensaje" className={label}>
             Mensaje <span className="text-cereza-primary">*</span>
           </label>
-          <textarea
-            id="mensaje"
-            name="mensaje"
-            value={formData.mensaje}
-            onChange={handleChange}
-            required
-            rows={5}
-            className="w-full px-4 py-3 border-2 border-stone-200 rounded-xl focus:border-cereza-primary focus:outline-none transition-colors resize-none"
-            placeholder="Contanos sobre tu consulta..."
-          />
+          <textarea id="f-mensaje" name="mensaje" rows={5} value={datos.mensaje} onChange={onChange} placeholder="Contanos sobre tu negocio y qué estás buscando…" className={`${campo} ${borde('mensaje')} resize-none`} aria-invalid={!!errores.mensaje} aria-describedby={errores.mensaje ? 'e-mensaje' : undefined} />
+          {errores.mensaje && <p id="e-mensaje" className="mt-1.5 text-sm text-cereza-primary">{errores.mensaje}</p>}
         </div>
 
-        {/* Submit Button */}
-        <button
-          type="submit"
-          disabled={status === 'sending' || status === 'success'}
-          className={`w-full py-4 rounded-full font-bold text-white transition-all flex items-center justify-center gap-2 ${
-            status === 'success'
-              ? 'bg-valle-primary cursor-default'
-              : status === 'sending'
-              ? 'bg-stone-400 cursor-wait'
-              : 'bg-cereza-primary hover:bg-cereza-dark hover:shadow-lg'
-          }`}
-        >
-          {status === 'idle' && (
-            <>
-              <span>Enviar consulta</span>
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
-              </svg>
-            </>
-          )}
-          {status === 'sending' && (
-            <>
-              <svg className="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-              </svg>
-              <span>Enviando...</span>
-            </>
-          )}
-          {status === 'success' && (
-            <>
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              <span>¡Mensaje enviado!</span>
-            </>
-          )}
-        </button>
-
-        {/* Error Message */}
-        {status === 'error' && (
-          <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm">
-            Hubo un error al enviar el mensaje. Por favor, intenta de nuevo.
-          </div>
-        )}
-
-        {/* Success Message */}
-        {status === 'success' && (
-          <div className="p-4 bg-green-50 border border-green-200 rounded-xl text-green-700 text-sm">
-            ¡Gracias por tu mensaje! Nos comunicaremos a la brevedad.
-          </div>
-        )}
+        <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-tinta/50">* Campos obligatorios. No compartimos tus datos.</p>
+          <button type="submit" disabled={estado === 'enviando'} className="btn btn-primary disabled:cursor-wait disabled:opacity-70">
+            {estado === 'enviando' ? (
+              <>
+                <span className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" /> Enviando…
+              </>
+            ) : (
+              <>
+                Enviar consulta <Icon name="arrowRight" className="btn-arrow size-4" />
+              </>
+            )}
+          </button>
+        </div>
       </form>
     </div>
   );

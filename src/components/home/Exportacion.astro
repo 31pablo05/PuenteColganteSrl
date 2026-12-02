@@ -1,79 +1,174 @@
 ---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import julioAvatar from '../../assets/fotos/julio-avatar.jpg';
+import { MAP_W, MAP_H, WORLD_DOTS, TRELEW, DESTINOS } from '../../data/mapa-mundo';
+import { SITE } from '../../data/site';
+import type { IconName } from '../../data/icons';
+
+const puntos: { icon: IconName; text: string }[] = [
+  { icon: 'globe', text: 'Destinos en Europa, Asia y América' },
+  { icon: 'users', text: 'Cooperativa de 12 productores integrados' },
+  { icon: 'calendar', text: `Trayectoria desde el año ${SITE.fundacion}` },
+];
+
+const [tx, ty] = TRELEW;
+const arcos = DESTINOS.map((d, i) => {
+  const [x, y] = d.punto;
+  const mx = (tx + x) / 2;
+  const dist = Math.hypot(x - tx, y - ty);
+  const my = Math.min(ty, y) - dist * 0.3;
+  return { ...d, x, y, path: `M${tx} ${ty} Q${mx} ${my} ${x} ${y}`, delay: 300 + i * 450 };
+});
 ---
 
-<section class="section-padding bg-stone-900">
-  <div class="container-custom">
-    <div class="grid md:grid-cols-2 gap-12 items-center">
-      <!-- Content -->
-      <div class="text-white">
-        <!-- Badge -->
-        <div class="inline-flex items-center gap-2 bg-cereza-primary/20 border border-cereza-primary/40 rounded-full px-4 py-2 mb-6">
-          <span class="text-sm font-medium">Exportación Premium</span>
-        </div>
+<section class="section-padding relative overflow-hidden bg-vino text-white grain">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0"
+    style="background: radial-gradient(60rem 30rem at 50% 65%, rgb(181 0 26 / 0.28), transparent 65%);"
+  >
+  </div>
 
-        <h2 class="font-serif font-bold text-4xl md:text-5xl mb-6">
-          Del Valle del Chubut al mundo entero
-        </h2>
-        
-        <p class="text-xl text-stone-300 mb-8 leading-relaxed">
-          Nuestras cerezas llegan a Europa, Asia y América, llevando el sabor argentino a los paladares más exigentes del planeta.
-        </p>
-
-        <!-- Features List -->
-        <div class="space-y-4 mb-8">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 bg-valle-primary rounded-full flex items-center justify-center flex-shrink-0">
-              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-              </svg>
-            </div>
-            <span class="text-lg">Más de 20 países</span>
-          </div>
-
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 bg-cereza-primary rounded-full flex items-center justify-center flex-shrink-0">
-              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
-              </svg>
-            </div>
-            <span class="text-lg">Certificación internacional</span>
-          </div>
-
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 bg-valle-primary rounded-full flex items-center justify-center flex-shrink-0">
-              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-              </svg>
-            </div>
-            <span class="text-lg">Desde el año 2000</span>
-          </div>
-        </div>
-
-        <!-- CTA Button -->
-        <a href="/contacto" class="inline-block btn-primary">
-          Consultas de exportación
-        </a>
+  <div class="container-custom relative">
+    <!-- Encabezado -->
+    <div class="grid gap-10 lg:grid-cols-2 lg:items-end lg:gap-20">
+      <div class="reveal">
+        <p class="eyebrow eyebrow-dark mb-5">Exportación</p>
+        <h2 class="heading-2">Del Valle del Chubut a <em class="italic text-cereza-light">los mercados más exigentes</em></h2>
       </div>
+      <div class="reveal" style="--delay:100ms">
+        <p class="text-lg leading-relaxed text-white/70 text-pretty">
+          Después de años de trabajo conjunto entre productores, una cereza cultivada en Trelew llega hoy a mesas de Europa,
+          Asia y América. Un producto que nació acá, se hizo marca y lleva el nombre de la región por todo el mundo.
+        </p>
+        <ul class="mt-6 flex flex-wrap gap-2">
+          {
+            puntos.map((it) => (
+              <li class="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-2 text-sm text-white/85">
+                <Icon name={it.icon} class="size-4 text-cereza-light" />
+                {it.text}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
 
-      <!-- Visual -->
-      <div class="relative">
-        <div class="bg-gradient-to-br from-stone-800 to-stone-900 rounded-3xl p-12 shadow-2xl border border-stone-700 relative overflow-hidden">
-          <!-- Background Globe Icon -->
-          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-10">
-            <svg class="w-64 h-64" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
-            </svg>
-          </div>
+    <!-- Mapa -->
+    <div class="reveal export-map relative mt-14 lg:mt-16" style="--delay:150ms">
+      <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} class="h-auto w-full" role="img" aria-label="Mapa: desde Trelew hacia Europa, Asia y América del Norte">
+        <path d={WORLD_DOTS} stroke="rgb(255 255 255 / 0.22)" stroke-width="4.4" stroke-linecap="round" fill="none"></path>
+        {
+          arcos.map((a) => (
+            <g>
+              <path d={a.path} class="arc" pathLength="1" style={`--d:${a.delay}ms`} />
+              <circle cx={a.x} cy={a.y} r="5.5" class="dest" style={`--d:${a.delay + 900}ms`} />
+              <text x={a.x} y={a.y - 14} text-anchor="middle" class="label" style={`--d:${a.delay + 900}ms`}>
+                {a.nombre}
+              </text>
+            </g>
+          ))
+        }
+        <circle cx={tx} cy={ty} r="16" class="ping"></circle>
+        <circle cx={tx} cy={ty} r="6.5" fill="#ef4a62"></circle>
+        <text x={tx + 14} y={ty + 26} class="label label-main">Trelew</text>
+      </svg>
 
-          <!-- Content -->
-          <div class="relative z-10 text-center">
-            <div class="text-8xl mb-6">🌍</div>
-            <div class="font-serif font-black text-6xl text-white mb-4">3</div>
-            <div class="text-2xl font-bold text-white mb-2">Continentes</div>
-            <div class="text-stone-400 text-lg">Europa • Asia • América</div>
-          </div>
+      <!-- Referencias legibles en mobile -->
+      <ul class="mt-6 flex flex-wrap justify-center gap-2 text-sm sm:hidden">
+        <li class="inline-flex items-center gap-2 rounded-full bg-cereza-primary/25 px-3 py-1.5"><span class="size-2 rounded-full bg-cereza-light"></span>Trelew</li>
+        {DESTINOS.map((d) => <li class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5"><span class="size-2 rounded-full bg-white" />{d.nombre}</li>)}
+      </ul>
+    </div>
+
+    <!-- Testimonio + CTA -->
+    <div class="mt-14 grid gap-6 lg:grid-cols-[1.4fr_0.6fr]">
+      <figure class="reveal rounded-3xl border border-white/10 bg-white/[0.05] p-6 sm:p-8">
+        <blockquote class="font-serif text-xl leading-snug text-white/90 sm:text-2xl">
+          “Después de años de laburo conjunto entre 12 productores, logramos que una cereza cultivada en Trelew esté en todos
+          los rincones del mundo.”
+        </blockquote>
+        <figcaption class="mt-6 flex items-center gap-4">
+          <Image src={julioAvatar} alt="Julio Kresteff" width={56} height={56} class="size-14 rounded-full object-cover ring-2 ring-cereza-light/60" />
+          <span class="text-sm leading-tight">
+            <strong class="block text-base text-white">Julio Kresteff</strong>
+            <span class="text-white/55">Fundador de Puente Colgante · Presidente de la cooperativa</span>
+          </span>
+        </figcaption>
+      </figure>
+      <div class="reveal flex flex-col justify-between gap-6 rounded-3xl bg-cereza-primary p-6 sm:p-8" style="--delay:100ms">
+        <div>
+          <Icon name="package" class="size-8 text-white/80" strokeWidth={1.4} />
+          <p class="mt-4 font-serif text-2xl font-bold leading-tight">¿Importás fruta fresca?</p>
+          <p class="mt-2 text-white/80">Consultanos por volúmenes, calibres y ventanas de cosecha.</p>
         </div>
+        <a href="/contacto?tipo=exportacion#formulario" class="btn btn-light w-full sm:w-auto lg:w-full">
+          Consultas de exportación <Icon name="arrowRight" class="btn-arrow size-4" />
+        </a>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .arc {
+    fill: none;
+    stroke: #ef4a62;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .dest,
+  .label {
+    opacity: 0;
+  }
+  .dest {
+    fill: white;
+  }
+  .label {
+    fill: rgb(255 255 255 / 0.9);
+    font: 600 16px var(--font-sans);
+    letter-spacing: 0.04em;
+  }
+  .label-main {
+    opacity: 1;
+    fill: white;
+  }
+  @media (max-width: 639px) {
+    .label { display: none; }
+  }
+  .ping {
+    fill: #ef4a62;
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: map-ping 2.4s ease-out infinite;
+  }
+  @keyframes map-ping {
+    from { opacity: 0.55; transform: scale(0.4); }
+    to { opacity: 0; transform: scale(1.8); }
+  }
+  .export-map.is-visible .arc,
+  :global(html:not(.js)) .arc {
+    animation: draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    animation-delay: var(--d);
+  }
+  .export-map.is-visible .dest,
+  .export-map.is-visible .label,
+  :global(html:not(.js)) .dest,
+  :global(html:not(.js)) .label {
+    animation: appear 0.6s ease-out forwards;
+    animation-delay: var(--d);
+  }
+  @keyframes draw {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes appear {
+    to { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .arc { stroke-dashoffset: 0; }
+    .dest, .label { opacity: 1; }
+  }
+</style>

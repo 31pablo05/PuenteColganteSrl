@@ -1,39 +1,137 @@
 ---
+import '../styles/global.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { SITE } from '../data/site';
+
 interface Props {
   title: string;
   description: string;
+  image?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, image = '/og-image.jpg' } = Astro.props;
+const siteUrl = Astro.site ?? new URL(SITE.url);
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
+const ogImage = new URL(image, siteUrl).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': ['Organization', 'LocalBusiness'],
+  name: SITE.nombre,
+  alternateName: SITE.marca,
+  slogan: SITE.slogan,
+  description: 'Productores de cerezas del Valle del Chubut. Venta en la Patagonia y exportación a Europa, Asia y América.',
+  foundingDate: String(SITE.fundacion),
+  url: siteUrl.href,
+  logo: new URL('/img/logo-puente-colgante.png', siteUrl).href,
+  image: ogImage,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Trelew',
+    addressRegion: 'Chubut',
+    addressCountry: 'AR',
+  },
+  sameAs: [SITE.instagramUrl],
+};
 ---
 
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="es-AR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+
     <title>{title}</title>
     <meta name="description" content={description} />
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Open Graph -->
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#2b0a11" />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Fuentes (servidas desde /public/fonts) -->
+    <link rel="preload" href="/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Open Graph / redes -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={SITE.nombre} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="/og-image.jpg" />
-    
-    <!-- Twitter Card -->
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body class="font-sans antialiased">
-    <slot />
+  <body class="min-h-screen bg-premium" data-meses-temporada={SITE.mesesTemporada.join(',')}>
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-tinta"
+    >
+      Saltar al contenido
+    </a>
+    <Header />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Aparición de elementos al hacer scroll
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      // Videos: se reproducen solo cuando están en pantalla
+      const videos = document.querySelectorAll<HTMLVideoElement>('video[data-inview]');
+      if (reduce) {
+        videos.forEach((v) => {
+          v.removeAttribute('autoplay');
+          v.pause();
+        });
+      } else {
+        const videoObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const video = entry.target as HTMLVideoElement;
+              if (entry.isIntersecting) video.play().catch(() => {});
+              else video.pause();
+            });
+          },
+          { threshold: 0.25 }
+        );
+        videos.forEach((v) => videoObserver.observe(v));
+      }
+
+      // Estado de temporada calculado en el navegador (no depende del build)
+      const meses = (document.body.dataset.mesesTemporada ?? '').split(',').map(Number);
+      const activa = meses.includes(new Date().getMonth());
+      document.querySelectorAll<HTMLElement>('[data-temporada]').forEach((el) => {
+        const estado = el.dataset.temporada;
+        el.hidden = (estado === 'activa') !== activa;
+      });
+    </script>
   </body>
 </html>

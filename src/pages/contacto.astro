@@ -1,40 +1,29 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/layout/Header.astro';
-import Footer from '../components/layout/Footer.astro';
 import HeroContacto from '../components/contacto/HeroContacto.astro';
 import ContactoClientes from '../components/contacto/ContactoClientes.astro';
 import FormularioDistribuidores from '../components/contacto/FormularioDistribuidores';
 import MapaChacra from '../components/contacto/MapaChacra.astro';
 import FAQ from '../components/contacto/FAQ.astro';
-import '../styles/global.css';
 ---
 
-<BaseLayout 
-  title="Contacto - Puente Colgante SRL | Consultas, Distribución y Exportación"
-  description="Contactá con Puente Colgante SRL. Consultas de clientes, distribución mayorista y exportación de cerezas premium del Valle del Chubut. Seguinos en Instagram."
+<BaseLayout
+  title="Contacto · Puente Colgante SRL | Ventas, distribución y exportación"
+  description="Contactá a Puente Colgante SRL: compra de cerezas, venta mayorista, distribución y exportación. Productores del Valle del Chubut, Trelew, Patagonia."
 >
-  <Header />
-  <main>
-    <HeroContacto />
-    
-    <!-- Main Contact Section -->
-    <section class="section-padding bg-stone-50">
-      <div class="container-custom">
-        <div class="grid md:grid-cols-2 gap-12 lg:gap-16">
-          <!-- Column 1: Clientes -->
-          <ContactoClientes />
+  <HeroContacto />
 
-          <!-- Column 2: Distribuidores -->
-          <div id="formulario">
-            <FormularioDistribuidores client:visible />
-          </div>
-        </div>
+  <section class="section-padding bg-crema">
+    <div class="container-custom grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div class="reveal lg:pt-10">
+        <ContactoClientes />
       </div>
-    </section>
+      <div id="formulario" class="reveal scroll-mt-24" style="--delay:120ms">
+        <FormularioDistribuidores client:visible />
+      </div>
+    </div>
+  </section>
 
-    <MapaChacra />
-    <FAQ />
-  </main>
-  <Footer />
+  <FAQ />
+  <MapaChacra />
 </BaseLayout>

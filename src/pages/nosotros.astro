@@ -1,28 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/layout/Header.astro';
-import Footer from '../components/layout/Footer.astro';
 import HeroNosotros from '../components/nosotros/HeroNosotros.astro';
 import Historia from '../components/nosotros/Historia.astro';
 import Familia from '../components/nosotros/Familia.astro';
 import Valle from '../components/nosotros/Valle.astro';
 import Productores from '../components/nosotros/Productores.astro';
 import Filosofia from '../components/nosotros/Filosofia.astro';
-import '../styles/global.css';
+import CTAFinal from '../components/home/CTAFinal.astro';
+import racimo from '../assets/fotos/racimo-cerezas.jpg';
 ---
 
-<BaseLayout 
-  title="Nuestra Historia - Puente Colgante SRL | Familia, Tierra y Pasión desde 2000"
-  description="Conocé la historia de Puente Colgante SRL, familia Kresteff Varela. 12 productores del Valle del Chubut unidos por la pasión de cultivar las mejores cerezas desde el año 2000."
+<BaseLayout
+  title="Nuestra historia · Puente Colgante SRL | Familia Kresteff Varela"
+  description="Desde el año 2000, la familia Kresteff Varela cultiva cerezas en el Valle del Chubut. Conocé nuestra historia, la cooperativa de 12 productores y cómo cuidamos cada cosecha."
 >
-  <Header />
-  <main>
-    <HeroNosotros />
-    <Historia />
-    <Familia />
-    <Valle />
-    <Productores />
-    <Filosofia />
-  </main>
-  <Footer />
+  <HeroNosotros />
+  <Historia />
+  <Familia />
+  <Valle />
+  <Productores />
+  <Filosofia />
+  <CTAFinal imagen={racimo} />
 </BaseLayout>

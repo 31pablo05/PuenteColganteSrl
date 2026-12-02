@@ -1,120 +1,140 @@
 ---
-const mediaItems = [
-  { type: 'image', src: '/cerezas/cer1.jpg', alt: 'Chacra Puente Colgante' },
-  { type: 'video', src: '/videos/vidcer1.mp4' },
-  { type: 'image', src: '/cerezas/cer2.jpg', alt: 'Cerezas del Valle' },
-   { type: 'image', src: '/cerezas/cer5.jpg', alt: 'Valle del Chubut' }, 
-  { type: 'video', src: '/videos/vidcer3.mp4' },
-   { type: 'image', src: '/cerezas/cer3.jpg', alt: 'Valle del Chubut' },
-  { type: 'image', src: '/cerezas/cer4.jpg', alt: 'Cerezas Premium' },
-];
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import cerezaAbierta from '../../assets/fotos/cereza-abierta.jpg';
+import { SITE, aniosTrayectoria, enTemporada, etiquetaTemporada } from '../../data/site';
+
+const activa = enTemporada();
+const temporada = etiquetaTemporada();
 ---
 
-<section class="relative h-screen flex items-center justify-center overflow-hidden">
-  <!-- Background Carousel -->
-  <div class="absolute inset-0 z-0" id="hero-carousel">
-    {mediaItems.map((item, index) => (
-      item.type === 'image' ? (
-        <div 
-          class={`absolute inset-0 transition-opacity duration-1000 ${index === 0 ? 'opacity-100' : 'opacity-0'}`}
-          data-carousel-item={index}
-        >
-          <img 
-            src={item.src}
-            alt={item.alt}
-            class="w-full h-full object-cover"
-            loading={index === 0 ? 'eager' : 'lazy'}
-          />
-        </div>
-      ) : (
-        <div 
-          class={`absolute inset-0 transition-opacity duration-1000 ${index === 0 ? 'opacity-100' : 'opacity-0'}`}
-          data-carousel-item={index}
-        >
-          <video 
-            src={item.src}
-            class="w-full h-full object-cover"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload={index === 0 ? 'auto' : 'none'}
-          />
-        </div>
-      )
-    ))}
-    
-    <!-- Overlay -->
-    <div class="absolute inset-0 bg-gradient-to-b from-stone-900/80 via-stone-900/70 to-stone-900/80"></div>
-  </div>
+<section class="hero relative isolate overflow-hidden bg-vino text-white grain">
+  <!-- Brillo de fondo (desktop) -->
+  <div class="hero-glow pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
 
-  <!-- Content -->
-  <div class="relative z-10 container-custom text-center text-white">
-    <!-- Main Heading -->
-    <h1 class="font-serif font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-6 leading-tight">
-      Las cerezas más ricas
-      <span class="block mt-2">
-        <span class="bg-gradient-to-r from-cereza-primary via-red-600 to-cereza-primary bg-clip-text text-transparent">
-          del mundo
+  <div class="container-custom grid min-h-[100svh] items-end gap-14 pb-14 pt-32 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:pb-20 lg:pt-36">
+    <!-- Texto -->
+    <div class="relative z-10 max-w-2xl">
+      <div class="anim-in mb-6 flex flex-wrap items-center gap-3" style="--delay:80ms">
+        <span
+          data-temporada="activa"
+          hidden={!activa}
+          class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur"
+        >
+          <span class="pulse-dot size-2 rounded-full bg-valle-soft text-valle-soft"></span>
+          Temporada {temporada} · ya estamos cosechando
         </span>
-      </span>
-      <span class="block mt-2">nacen en Trelew</span>
-    </h1>
+        <span
+          data-temporada="proxima"
+          hidden={activa}
+          class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur"
+        >
+          <Icon name="calendar" class="size-3.5" /> Próxima cosecha: {SITE.temporadaTexto.toLowerCase()}
+        </span>
+      </div>
 
-    <!-- Subtitle -->
-    <p class="text-xl md:text-2xl text-stone-300 mb-12 max-w-2xl mx-auto">
-      Del Valle del Chubut a tu mesa y al mundo
-    </p>
+      <p class="anim-in eyebrow eyebrow-dark mb-5" style="--delay:160ms">Valle del Chubut · Desde {SITE.fundacion}</p>
 
-    <!-- CTA Buttons -->
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-      <a href="/nosotros" class="btn-primary">
-        Conocé nuestra historia
-      </a>
-      <a href="#puntos-venta" class="btn-secondary">
-        Puntos de venta
-      </a>
+      <h1 class="anim-in heading-display lg:text-wrap" style="--delay:240ms">
+        Las cerezas más ricas <em class="whitespace-nowrap font-semibold text-cereza-light">del mundo</em> nacen en Trelew
+      </h1>
+
+      <p class="anim-in mt-6 max-w-xl text-lg leading-relaxed text-white/75 text-pretty sm:text-xl" style="--delay:340ms">
+        Somos productores familiares del Valle del Chubut. De nuestra chacra a tu mesa y a los mercados de Europa, Asia y
+        América.
+      </p>
+
+      <div class="anim-in mt-9 flex flex-col gap-3 sm:flex-row" style="--delay:440ms">
+        <a href="#puntos-venta" class="btn btn-primary">
+          Dónde comprar
+          <Icon name="arrowRight" class="btn-arrow size-4" />
+        </a>
+        <a href="/nosotros" class="btn btn-ghost-light">Conocé nuestra historia</a>
+      </div>
+
+      <dl class="anim-in mt-12 grid max-w-lg grid-cols-3 border-t border-white/15 pt-6" style="--delay:540ms">
+        <div>
+          <dt class="text-xs uppercase tracking-[0.14em] text-white/55">Productores</dt>
+          <dd class="mt-1 font-serif text-3xl font-bold">12</dd>
+        </div>
+        <div class="border-l border-white/15 pl-5">
+          <dt class="text-xs uppercase tracking-[0.14em] text-white/55">Continentes</dt>
+          <dd class="mt-1 font-serif text-3xl font-bold">3</dd>
+        </div>
+        <div class="border-l border-white/15 pl-5">
+          <dt class="text-xs uppercase tracking-[0.14em] text-white/55">Años</dt>
+          <dd class="mt-1 font-serif text-3xl font-bold">+{aniosTrayectoria()}</dd>
+        </div>
+      </dl>
     </div>
 
-    <!-- Scroll Indicator -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-      <svg class="w-6 h-6 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-      </svg>
+    <!-- Video: fondo completo en mobile, enmarcado en desktop -->
+    <div class="media max-lg:absolute max-lg:inset-0 max-lg:-z-10 lg:relative lg:justify-self-end">
+      <div class="frame relative h-full w-full overflow-hidden lg:aspect-[4/5] lg:h-auto lg:max-h-[74vh] lg:w-[min(100%,30rem)] lg:rounded-[2rem] lg:shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)]">
+        <video
+          class="h-full w-full object-cover"
+          src="/videos/hero-cerezas.mp4"
+          poster="/videos/hero-cerezas.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          data-inview
+          aria-hidden="true"
+        ></video>
+        <div class="absolute inset-0 bg-gradient-to-t from-vino via-vino/85 to-vino/60 lg:hidden"></div>
+        <div class="absolute inset-0 hidden ring-1 ring-inset ring-white/10 lg:block lg:rounded-[2rem]"></div>
+      </div>
+
+      <figure
+        class="anim-in absolute -left-14 bottom-12 hidden w-44 rotate-[-5deg] overflow-hidden rounded-2xl shadow-2xl ring-4 ring-vino lg:block"
+        style="--delay:700ms"
+      >
+        <Image src={cerezaAbierta} alt="Cereza abierta recién cosechada" widths={[176, 352]} sizes="176px" class="aspect-[4/5] w-full object-cover" />
+      </figure>
+
+      <div
+        class="anim-in absolute -right-3 top-10 hidden items-center gap-3 rounded-2xl bg-premium px-4 py-3 text-tinta shadow-xl lg:flex"
+        style="--delay:820ms"
+      >
+        <span class="grid size-10 place-items-center rounded-full bg-cereza-primary text-white">
+          <Icon name="globe" class="size-5" />
+        </span>
+        <span class="text-sm leading-tight">
+          <strong class="block">Exportamos</strong>
+          <span class="text-tinta/60">Europa · Asia · América</span>
+        </span>
+      </div>
     </div>
   </div>
+
+  <a
+    href="#identidad"
+    class="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[0.7rem] uppercase tracking-[0.25em] text-white/60 transition hover:text-white lg:flex"
+    aria-label="Bajar a la siguiente sección"
+  >
+    <span class="scroll-line relative block h-12 w-px overflow-hidden bg-white/20"></span>
+  </a>
 </section>
 
-<script>
-  // Carousel functionality
-  const carousel = document.getElementById('hero-carousel');
-  const items = carousel?.querySelectorAll('[data-carousel-item]');
-  let currentIndex = 0;
-  const intervalTime = 5000; // 5 segundos por item
-
-  function showNextItem() {
-    if (!items) return;
-    
-    // Ocultar item actual
-    items[currentIndex].classList.remove('opacity-100');
-    items[currentIndex].classList.add('opacity-0');
-    
-    // Calcular siguiente índice
-    currentIndex = (currentIndex + 1) % items.length;
-    
-    // Mostrar siguiente item
-    items[currentIndex].classList.remove('opacity-0');
-    items[currentIndex].classList.add('opacity-100');
-    
-    // Si es un video, reproducirlo
-    const video = items[currentIndex].querySelector('video');
-    if (video) {
-      video.play();
-    }
+<style>
+  .hero-glow {
+    background:
+      radial-gradient(60rem 40rem at 85% 30%, rgb(181 0 26 / 0.35), transparent 60%),
+      radial-gradient(40rem 30rem at 10% 90%, rgb(11 97 48 / 0.25), transparent 60%);
   }
-
-  // Iniciar carrusel automático
-  if (items && items.length > 1) {
-    setInterval(showNextItem, intervalTime);
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -40%;
+    width: 1px;
+    height: 40%;
+    background: white;
+    animation: scroll-line 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
   }
-</script>
+  @keyframes scroll-line {
+    to { top: 110%; }
+  }
+</style>

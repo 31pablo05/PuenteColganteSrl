@@ -1,38 +1,63 @@
 ---
+import { SITE } from '../../data/site';
+
+const hitos = [
+  {
+    anio: String(SITE.fundacion),
+    titulo: 'Nace Puente Colgante',
+    texto: 'Un proyecto familiar impulsado por el amor por la tierra y las ganas de crecer desde Trelew.',
+  },
+  {
+    anio: 'Cooperativa',
+    titulo: 'Doce productores, un mismo objetivo',
+    texto: 'Productores del Valle se integran en una cooperativa presidida por Julio Kresteff para crecer juntos.',
+  },
+  {
+    anio: 'Exportación',
+    titulo: 'La cereza de Trelew sale al mundo',
+    texto: 'Años de trabajo conjunto hacen que la fruta del Valle llegue a Europa, Asia y América.',
+  },
+  {
+    anio: 'Hoy',
+    titulo: 'Marca propia en la Patagonia',
+    texto: 'Carros y puntos de venta propios en seis ciudades, con fruta recién cosechada cada temporada.',
+  },
+];
 ---
 
-<section class="section-padding bg-white">
-  <div class="container-custom">
-    <div class="max-w-4xl mx-auto prose prose-lg">
-      <div class="space-y-6 text-lg text-stone-700 leading-relaxed">
-        <p>
-          <strong class="text-cereza-primary">Puente Colgante nació en el año 2000</strong>, como un proyecto familiar impulsado por el amor por la tierra y las ganas de crecer desde Trelew hacia el mundo.
+<section class="section-padding bg-premium">
+  <div class="container-custom grid gap-16 lg:grid-cols-[1fr_1fr] lg:gap-24">
+    <div class="reveal lg:sticky lg:top-28 lg:self-start">
+      <p class="eyebrow mb-5">Cómo empezó</p>
+      <h2 class="heading-2 text-tinta">Todo empezó con una idea y la certeza de que desde Trelew podíamos llegar lejos</h2>
+      <div class="mt-8 space-y-5 text-lg leading-relaxed text-tinta/75 text-pretty">
+        <p class="first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-serif first-letter:text-7xl first-letter:font-bold first-letter:leading-[0.8] first-letter:text-cereza-primary">
+          Puente Colgante nació en el año {SITE.fundacion} como un proyecto familiar. Con el trabajo conjunto de productores del
+          Valle del Chubut y el compromiso de muchas personas que forman parte de este camino, logramos convertir una cereza
+          cultivada en nuestra región en un producto reconocido a nivel nacional e internacional.
         </p>
-
         <p>
-          Con el trabajo conjunto de <strong class="text-valle-primary">12 productores del Valle del Chubut</strong>, y el compromiso de muchas personas que forman parte de este camino, logramos convertir una cereza cultivada en nuestra región en un producto reconocido a nivel nacional e internacional.
+          Hoy seguimos ese legado con la misma pasión con la que todo comenzó: cuidando cada etapa del proceso, respetando la
+          tierra y llevando el sabor de Trelew a cada rincón del mundo.
         </p>
-
-        <p>
-          Hoy seguimos trabajando con la misma pasión: <strong class="text-stone-900">cuidando cada etapa del proceso, respetando la tierra</strong> y llevando el sabor de Trelew al mundo.
-        </p>
-      </div>
-
-      <!-- Stats -->
-      <div class="grid sm:grid-cols-3 gap-8 mt-16 pt-12 border-t-2 border-stone-200">
-        <div class="text-center">
-          <div class="font-serif font-black text-5xl text-cereza-primary mb-2">2000</div>
-          <div class="text-stone-600 font-medium">Año de fundación</div>
-        </div>
-        <div class="text-center">
-          <div class="font-serif font-black text-5xl text-valle-primary mb-2">12</div>
-          <div class="text-stone-600 font-medium">Productores unidos</div>
-        </div>
-        <div class="text-center">
-          <div class="font-serif font-black text-5xl text-cereza-primary mb-2">24</div>
-          <div class="text-stone-600 font-medium">Años de experiencia</div>
-        </div>
       </div>
     </div>
+
+    <ol class="relative space-y-4 before:absolute before:bottom-6 before:left-[1.4rem] before:top-6 before:w-px before:bg-tinta/10">
+      {
+        hitos.map((h, i) => (
+          <li class="reveal relative flex gap-6" style={`--delay:${i * 100}ms`}>
+            <span class="relative z-10 mt-6 grid size-11 shrink-0 place-items-center rounded-full border border-cereza-primary/30 bg-premium font-serif text-sm font-bold text-cereza-primary">
+              {i + 1}
+            </span>
+            <div class="flex-1 rounded-3xl bg-crema p-6 sm:p-7">
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cereza-primary">{h.anio}</p>
+              <h3 class="heading-3 mt-2 text-tinta">{h.titulo}</h3>
+              <p class="mt-2 leading-relaxed text-tinta/70">{h.texto}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
   </div>
 </section>

@@ -1,66 +1,37 @@
 ---
+import Icon from '../ui/Icon.astro';
+import { SITE, mapsLink } from '../../data/site';
+
+// TODO: reemplazar por la ubicación exacta de la chacra cuando el cliente la confirme.
+const consulta = 'Trelew, Chubut, Argentina';
+const embed = `https://www.google.com/maps?q=${encodeURIComponent(consulta)}&z=11&output=embed`;
 ---
 
-<section class="section-padding bg-stone-50">
-  <div class="container-custom">
-    <div class="max-w-4xl mx-auto">
-      <!-- Header -->
-      <div class="text-center mb-12">
-        <h2 class="font-serif font-bold text-4xl mb-4 text-stone-900">
-          Nuestra Chacra
-        </h2>
-        <p class="text-xl text-stone-600">
-          Trelew, Valle del Chubut, Argentina
-        </p>
-      </div>
+<section class="section-padding bg-crema">
+  <div class="container-custom grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+    <div class="reveal">
+      <p class="eyebrow mb-5">Dónde estamos</p>
+      <h2 class="heading-2 text-tinta">Nuestra chacra, en el corazón del <em class="italic text-cereza-primary">Valle</em></h2>
+      <p class="mt-6 text-lg leading-relaxed text-tinta/70">
+        Desde Trelew, en el Valle Inferior del Río Chubut, salen nuestras cerezas hacia la Patagonia y el mundo.
+      </p>
+      <ul class="mt-8 space-y-4 text-tinta/80">
+        <li class="flex items-center gap-3"><Icon name="pin" class="size-5 text-cereza-primary" /> {SITE.ubicacion}</li>
+        <li class="flex items-center gap-3"><Icon name="calendar" class="size-5 text-cereza-primary" /> Temporada: {SITE.temporadaTexto.toLowerCase()}</li>
+      </ul>
+      <a href={mapsLink(consulta)} target="_blank" rel="noopener noreferrer" class="btn btn-outline mt-9">
+        Abrir en Google Maps <Icon name="arrowUpRight" class="size-4" />
+      </a>
+    </div>
 
-      <!-- Map Placeholder -->
-      <div class="bg-stone-300 rounded-3xl shadow-2xl overflow-hidden aspect-video flex items-center justify-center">
-        <div class="text-center">
-          <svg class="w-20 h-20 text-stone-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-          </svg>
-          <div class="font-semibold text-stone-700 text-lg mb-2">Mapa de Google Maps aquí</div>
-          <div class="text-stone-600">Trelew, Chubut, Argentina</div>
-        </div>
-      </div>
-
-      <!-- Info -->
-      <div class="mt-8 text-center">
-        <p class="text-stone-600">
-          📍 Valle del Chubut, Trelew, Provincia del Chubut, Argentina
-        </p>
-      </div>
+    <div class="reveal overflow-hidden rounded-[2rem] bg-arena shadow-xl ring-1 ring-tinta/5" style="--delay:120ms">
+      <iframe
+        title="Mapa de Trelew, Chubut"
+        src={embed}
+        class="block h-[22rem] w-full border-0 sm:h-[28rem]"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen></iframe>
     </div>
   </div>
 </section>
-
-<!-- TODO: Integrar Google Maps iframe cuando esté disponible
-<section class="section-padding bg-stone-50">
-  <div class="container-custom">
-    <div class="max-w-4xl mx-auto">
-      <div class="text-center mb-12">
-        <h2 class="font-serif font-bold text-4xl mb-4 text-stone-900">
-          Nuestra Chacra
-        </h2>
-        <p class="text-xl text-stone-600">
-          Trelew, Valle del Chubut, Argentina
-        </p>
-      </div>
-      
-      <div class="rounded-3xl shadow-2xl overflow-hidden">
-        <iframe 
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d..."
-          width="100%" 
-          height="450" 
-          style="border:0;" 
-          allowfullscreen="" 
-          loading="lazy" 
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
-      </div>
-    </div>
-  </div>
-</section>
--->

@@ -1,28 +1,58 @@
 ---
+import { Image } from 'astro:assets';
+import julioCerezal from '../../assets/fotos/julio-cerezal.jpg';
+import cosechaMano from '../../assets/fotos/cosecha-mano.jpg';
+import { SITE, aniosTrayectoria } from '../../data/site';
 ---
 
-<section class="relative h-[60vh] flex items-center justify-center overflow-hidden">
-  <!-- Background Image with Overlay -->
-  <div class="absolute inset-0 z-0">
-    <video 
-      src="/videos/vidcer3.mp4" 
-      autoplay
-      muted
-      loop
-      playsinline
-      alt="Valle del Chubut"
-      class="w-full h-full object-cover"
-    />
-    <div class="absolute inset-0 bg-gradient-to-b from-stone-900/80 via-stone-900/70 to-stone-900/90"></div>
+<section class="relative isolate overflow-hidden bg-vino pb-20 pt-32 text-white grain lg:pb-28 lg:pt-40">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 -z-10"
+    style="background: radial-gradient(50rem 35rem at 90% 20%, rgb(181 0 26 / 0.3), transparent 60%);"
+  >
   </div>
 
-  <!-- Content -->
-  <div class="relative z-10 container-custom text-center text-white">
-    <h1 class="font-serif font-black text-5xl md:text-6xl lg:text-7xl mb-6">
-      Nuestra Historia
-    </h1>
-    <p class="text-xl md:text-2xl text-stone-300 max-w-3xl mx-auto">
-      Familia, tierra y pasión desde el año 2000
-    </p>
+  <div class="container-custom grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+    <div>
+      <p class="anim-in eyebrow eyebrow-dark mb-6" style="--delay:80ms">Nuestra historia</p>
+      <h1 class="anim-in heading-display" style="--delay:160ms">
+        Una familia, un valle y una cereza que <em class="font-semibold text-cereza-light">llegó al mundo</em>
+      </h1>
+      <p class="anim-in mt-7 max-w-xl text-lg leading-relaxed text-white/75 text-pretty sm:text-xl" style="--delay:260ms">
+        Somos la familia Kresteff Varela. Desde {SITE.fundacion} cultivamos cerezas en el Valle del Chubut con esfuerzo,
+        paciencia y el orgullo de llevar el nombre de Trelew a cada rincón.
+      </p>
+      <dl class="anim-in mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-white/15 pt-6" style="--delay:360ms">
+        <div class="flex flex-col-reverse">
+          <dt class="mt-1 text-xs uppercase tracking-[0.16em] text-white/55">Año de fundación</dt>
+          <dd class="font-serif text-3xl font-bold sm:text-4xl">{SITE.fundacion}</dd>
+        </div>
+        <div class="flex flex-col-reverse">
+          <dt class="mt-1 text-xs uppercase tracking-[0.16em] text-white/55">Productores integrados</dt>
+          <dd class="font-serif text-3xl font-bold sm:text-4xl">12</dd>
+        </div>
+        <div class="flex flex-col-reverse">
+          <dt class="mt-1 text-xs uppercase tracking-[0.16em] text-white/55">Años de trayectoria</dt>
+          <dd class="font-serif text-3xl font-bold sm:text-4xl">+{aniosTrayectoria()}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="anim-in relative mx-auto w-full max-w-md lg:max-w-none" style="--delay:300ms">
+      <div class="overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)] ring-1 ring-white/10">
+        <Image
+          src={julioCerezal}
+          alt="Recorriendo las hileras del cerezal en la chacra"
+          widths={[480, 720, 959]}
+          sizes="(min-width: 1024px) 30rem, 90vw"
+          loading="eager"
+          class="aspect-[4/5] w-full object-cover"
+        />
+      </div>
+      <figure class="absolute -bottom-8 -left-2 w-36 rotate-[4deg] overflow-hidden rounded-2xl shadow-2xl ring-4 ring-vino sm:-left-10 sm:w-44">
+        <Image src={cosechaMano} alt="Cerezas recién cosechadas en la mano" widths={[176, 352]} sizes="176px" class="aspect-square w-full object-cover" />
+      </figure>
+    </div>
   </div>
 </section>

@@ -1,124 +1,136 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import Icon from '../ui/IconReact';
+import { PUNTOS_VENTA, SITE, enTemporada, mapsLink, whatsappLink } from '../../data/site';
 
-interface Location {
-  city: string;
-  points: string[];
+interface Props {
+  /** Estado de temporada calculado en el build; se recalcula en el navegador. */
+  temporadaInicial: boolean;
 }
 
-const locations: Location[] = [
-  { 
-    city: 'Trelew', 
-    points: ['Plaza Brown', 'Estación de Servicio Mica – Ruta 3'] 
-  },
-  { 
-    city: 'Puerto Madryn', 
-    points: [
-      'Estación El Tenaz – Ruta 3',
-      'El Coral (frente al mar, primera fila)',
-      'Food Truck: Pizzería Halloween – Av. Roca 1355'
-    ] 
-  },
-  { 
-    city: 'Rada Tilly', 
-    points: ['Restaurante IN – Primera fila'] 
-  },
-  { 
-    city: 'Comodoro Rivadavia', 
-    points: ['Av. Hipólito Yrigoyen y Fortunato Carante'] 
-  },
-  { 
-    city: 'Playa Unión', 
-    points: ['Guillermo Rawson y Fortín Viejo – Primera fila'] 
-  },
-  { 
-    city: 'San Antonio Oeste', 
-    points: ['YPF Full – sobre Ruta 3'] 
-  }
-];
+export default function MapaPuntosVenta({ temporadaInicial }: Props) {
+  const [abierta, setAbierta] = useState<string | null>(PUNTOS_VENTA[0].ciudad);
+  const [activa, setActiva] = useState(temporadaInicial);
 
-export default function MapaPuntosVenta() {
-  const [expandedCity, setExpandedCity] = useState<string | null>(null);
+  useEffect(() => setActiva(enTemporada()), []);
 
-  const toggleCity = (city: string) => {
-    setExpandedCity(expandedCity === city ? null : city);
-  };
+  const wa = whatsappLink('Hola! Quería saber cuál es el punto de venta de cerezas más cercano.');
 
   return (
-    <section id="puntos-venta" className="section-padding bg-valle-dark">
-      <div className="container-custom">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="font-serif font-bold text-4xl md:text-5xl mb-4 text-white">
-            ¿Dónde encontrarnos?
-          </h2>
-          <p className="text-xl text-valle-light">
-            Fruta fresca, directo de la chacra a tu mesa
-          </p>
-        </div>
+    <section id="puntos-venta" className="relative overflow-hidden bg-bosque py-20 text-white sm:py-28" aria-labelledby="pv-titulo">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(45rem 30rem at 100% 0%, rgb(11 97 48 / 0.55), transparent 65%), radial-gradient(35rem 25rem at 0% 100%, rgb(61 132 40 / 0.25), transparent 65%)',
+        }}
+      />
 
-        {/* Cities Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {locations.map((location) => (
-            <div
-              key={location.city}
-              className="bg-white/10 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/20 transition-all duration-300 hover:bg-white/15"
+      <div className="container-custom relative">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <header className="max-w-2xl">
+            <span
+              className={`mb-6 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold ${
+                activa ? 'bg-valle-soft/15 text-valle-soft' : 'bg-white/10 text-white/80'
+              }`}
             >
-              <button
-                onClick={() => toggleCity(location.city)}
-                className="w-full p-6 text-left flex items-center justify-between"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-cereza-primary rounded-full flex items-center justify-center flex-shrink-0">
-                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
-                  </div>
-                  <h3 className="font-serif font-bold text-xl text-white">
-                    {location.city}
-                  </h3>
-                </div>
-                <svg 
-                  className={`w-6 h-6 text-white transition-transform duration-300 ${expandedCity === location.city ? 'rotate-180' : ''}`}
-                  fill="none" 
-                  stroke="currentColor" 
-                  viewBox="0 0 24 24"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
-                </svg>
-              </button>
-
-              {/* Expanded Points */}
-              {expandedCity === location.city && (
-                <div className="px-6 pb-6 space-y-3">
-                  {location.points.map((point, index) => (
-                    <div key={index} className="flex items-start gap-2 text-stone-200">
-                      <span className="text-cereza-primary mt-1 flex-shrink-0">•</span>
-                      <span className="text-sm">{point}</span>
-                    </div>
-                  ))}
-                </div>
+              {activa ? (
+                <>
+                  <span className="pulse-dot size-2 rounded-full bg-valle-soft text-valle-soft" /> Temporada activa · ya estamos en las calles
+                </>
+              ) : (
+                <>
+                  <Icon name="calendar" className="size-3.5" /> Próxima temporada: {SITE.temporadaTexto.toLowerCase()}
+                </>
               )}
-            </div>
-          ))}
+            </span>
+            <h2 id="pv-titulo" className="heading-2">
+              ¿Dónde encontrás <em className="italic text-valle-soft">nuestras cerezas</em>?
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-white/70">
+              Pasá por nuestros carros y puntos de venta y llevate fruta recién cosechada, directo de la chacra a tu mesa.
+            </p>
+          </header>
+          <p className="max-w-xs text-sm leading-relaxed text-white/55 lg:pb-2 lg:text-right">
+            Las ubicaciones pueden cambiar durante la temporada. Las actualizamos todos los días en nuestras historias de Instagram.
+          </p>
         </div>
 
-        {/* Bottom CTA */}
-        <div className="text-center">
-          <p className="text-stone-300 mb-6">
-            Temporada: Diciembre - Enero • Seguinos en Instagram para actualizaciones en tiempo real
-          </p>
-          <a 
-            href="https://instagram.com/puentecolgantesrl" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-white text-valle-dark px-8 py-4 rounded-full font-semibold hover:bg-stone-100 transition-all shadow-lg hover:shadow-xl"
-          >
-            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-            </svg>
-            @puentecolgantesrl
-          </a>
+        <ul className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {PUNTOS_VENTA.map((c) => {
+            const open = abierta === c.ciudad;
+            return (
+              <li
+                key={c.ciudad}
+                className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-sm transition-colors hover:bg-white/[0.07]"
+              >
+                <button
+                  type="button"
+                  onClick={() => setAbierta(open ? null : c.ciudad)}
+                  aria-expanded={open}
+                  className="flex w-full items-center gap-4 p-5 text-left sm:p-6 md:pointer-events-none md:cursor-default"
+                >
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-cereza-primary text-white">
+                    <Icon name="pin" className="size-5" />
+                  </span>
+                  <span className="flex-1">
+                    <span className="block font-serif text-xl font-bold">{c.ciudad}</span>
+                    <span className="text-sm text-white/50">
+                      {c.puntos.length} {c.puntos.length === 1 ? 'punto de venta' : 'puntos de venta'}
+                    </span>
+                  </span>
+                  <Icon
+                    name="chevronDown"
+                    className={`size-5 text-white/60 transition-transform duration-300 md:hidden ${open ? 'rotate-180' : ''}`}
+                  />
+                </button>
+
+                <ul className={`space-y-1 px-5 pb-5 sm:px-6 sm:pb-6 ${open ? '' : 'max-md:hidden'}`}>
+                  {c.puntos.map((p) => (
+                    <li key={p.nombre}>
+                      <a
+                        href={mapsLink(p.busqueda ?? `${p.nombre}, ${c.ciudad}, Chubut`)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-start justify-between gap-4 rounded-2xl border-t border-white/10 py-3.5 transition first:border-t-0"
+                      >
+                        <span>
+                          <span className="block font-medium leading-snug">{p.nombre}</span>
+                          {p.detalle && <span className="mt-0.5 block text-sm text-white/55">{p.detalle}</span>}
+                        </span>
+                        <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 text-xs font-semibold uppercase tracking-wider text-valle-soft transition group-hover:text-white">
+                          Cómo llegar <Icon name="arrowUpRight" className="size-3.5" />
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Cierre */}
+        <div className="mt-6 flex flex-col gap-6 rounded-3xl bg-white/[0.06] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex items-start gap-4">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white/10">
+              <Icon name="pin" className="size-5" />
+            </span>
+            <div>
+              <p className="font-serif text-xl font-bold">¿Estás en Buenos Aires u otra ciudad?</p>
+              <p className="mt-1 text-white/65">Escribinos y te contamos cuál es el punto de venta que te queda más cerca.</p>
+            </div>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <a href={SITE.instagramDM} target="_blank" rel="noopener noreferrer" className="btn btn-light">
+              <Icon name="instagram" className="size-5" /> Escribinos por Instagram
+            </a>
+            {wa && (
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-light">
+                <Icon name="whatsapp" className="size-5" /> WhatsApp
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </section>

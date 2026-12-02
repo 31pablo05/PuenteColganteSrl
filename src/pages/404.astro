@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+---
+
+<BaseLayout title="Página no encontrada · Puente Colgante SRL" description="La página que buscás no existe.">
+  <section class="relative grid min-h-[80svh] place-items-center overflow-hidden bg-vino px-5 pt-24 text-center text-white grain">
+    <div>
+      <p class="font-serif text-[clamp(6rem,20vw,12rem)] font-bold leading-none text-cereza-light/90">404</p>
+      <h1 class="mt-4 font-serif text-3xl font-bold sm:text-4xl">Esta cereza todavía no maduró</h1>
+      <p class="mx-auto mt-4 max-w-md text-white/70">La página que buscás no existe o se mudó de lugar.</p>
+      <a href="/" class="btn btn-light mt-8">Volver al inicio <Icon name="arrowRight" class="btn-arrow size-4" /></a>
+    </div>
+  </section>
+</BaseLayout>

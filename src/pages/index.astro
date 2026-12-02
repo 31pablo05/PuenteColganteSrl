@@ -1,7 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/layout/Header.astro';
-import Footer from '../components/layout/Footer.astro';
 import Hero from '../components/home/Hero.astro';
 import Stats from '../components/home/Stats.astro';
 import Identidad from '../components/home/Identidad.astro';
@@ -11,25 +9,20 @@ import Variedades from '../components/home/Variedades.astro';
 import MapaPuntosVenta from '../components/home/MapaPuntosVenta';
 import Exportacion from '../components/home/Exportacion.astro';
 import CTAFinal from '../components/home/CTAFinal.astro';
-import '../styles/global.css';
+import { enTemporada, etapaActual } from '../data/site';
 ---
 
-<BaseLayout 
-  title="Puente Colgante SRL - Cerezas Premium del Valle del Chubut | Trelew, Argentina"
-  description="Productores de cerezas premium desde el año 2000. Del Valle del Chubut al mundo. Variedades Bing, Lapins, Sweetheart y Regina. Exportación internacional y venta local."
+<BaseLayout
+  title="Puente Colgante SRL · Cerezas del Valle del Chubut | Trelew, Patagonia"
+  description="Productores de cerezas del Valle del Chubut desde el año 2000. Variedades Santina, Lapins, Sweetheart y Sunburst. Puntos de venta en la Patagonia y exportación a Europa, Asia y América."
 >
-  <Header />
-  <main>
-    <Hero />
-    <Stats />
-    <Identidad />
-    <QuehacemosCards />
-    <TimelineProcess client:visible />
-    <Variedades />
-    <MapaPuntosVenta client:visible />
-    <Exportacion />
-    <CTAFinal />
-  </main>
-  <Footer />
+  <Hero />
+  <Stats />
+  <Identidad />
+  <QuehacemosCards />
+  <TimelineProcess client:visible inicial={etapaActual()} />
+  <Variedades />
+  <MapaPuntosVenta client:visible temporadaInicial={enTemporada()} />
+  <Exportacion />
+  <CTAFinal />
 </BaseLayout>
-

@@ -1,63 +1,54 @@
 ---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import familia from '../../assets/fotos/familia-kresteff.jpg';
+import type { IconName } from '../../data/icons';
+import { SITE } from '../../data/site';
+
+const valores: { icon: IconName; titulo: string; texto: string }[] = [
+  { icon: 'hand', titulo: 'Esfuerzo', texto: 'No hay fruta sin riesgo, ni sabor sin esfuerzo.' },
+  { icon: 'clock', titulo: 'Paciencia', texto: 'Cada etapa tiene su tiempo. Hacemos las cosas bien, sin apuro.' },
+  { icon: 'sprout', titulo: 'Raíces', texto: 'Elegimos quedarnos y apostar por esta tierra.' },
+];
 ---
 
-<section class="section-padding bg-stone-50">
-  <div class="container-custom">
-    <div class="grid md:grid-cols-2 gap-12 items-center">
-      <!-- Image -->
-      <div class="relative">
-        <img 
-          src="/cerezas/familia Kresteff.jpg" 
-          alt="Familia Kresteff Varela"
-          class="rounded-2xl shadow-2xl w-full"
-        />
+<section class="section-padding bg-crema">
+  <div class="container-custom grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
+    <div class="reveal relative">
+      <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] border-2 border-cereza-primary/40 sm:translate-x-6 sm:translate-y-6" aria-hidden="true"></div>
+      <Image
+        src={familia}
+        alt="Familia Kresteff Varela, fundadores de Puente Colgante"
+        widths={[540, 810, 1080]}
+        sizes="(min-width: 1024px) 36rem, 92vw"
+        class="relative aspect-[4/3] w-full rounded-[2rem] object-cover shadow-xl"
+      />
+    </div>
+
+    <div class="reveal" style="--delay:120ms">
+      <p class="eyebrow mb-5">La familia</p>
+      <h2 class="heading-2 text-tinta">Somos la familia <em class="italic text-cereza-primary">Kresteff Varela</em></h2>
+      <div class="mt-7 space-y-5 text-lg leading-relaxed text-tinta/75 text-pretty">
+        <p>
+          La sociedad Puente Colgante comenzó en el año {SITE.fundacion} y de ahí fuimos creciendo con mucho esfuerzo y
+          dedicación. Con la ayuda de muchas personas involucradas en este proyecto pudimos llegar a lo que somos hoy.
+        </p>
+        <p>Queremos seguir creciendo y mejorando día a día, con la misma calma y el mismo compromiso que nos enseñó el Valle.</p>
       </div>
 
-      <!-- Content -->
-      <div>
-        <h2 class="font-serif font-bold text-4xl md:text-5xl mb-6 text-stone-900">
-          La Familia Kresteff Varela
-        </h2>
-        
-        <div class="space-y-4 text-lg text-stone-700 leading-relaxed mb-8">
-          <p>
-            Somos la familia Kresteff Varela. La sociedad Puente Colgante comenzó en el año 2000 y de ahí fuimos creciendo con mucho esfuerzo y dedicación.
-          </p>
-          <p>
-            Con ayuda de muchas personas involucradas en este proyecto pudimos lograr lo que somos hoy.
-          </p>
-        </div>
-
-        <!-- Values -->
-        <div class="grid grid-cols-3 gap-6">
-          <div class="text-center">
-            <div class="w-16 h-16 bg-cereza-primary rounded-full flex items-center justify-center mx-auto mb-3">
-              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
-              </svg>
-            </div>
-            <div class="font-semibold text-stone-900">Esfuerzo</div>
-          </div>
-
-          <div class="text-center">
-            <div class="w-16 h-16 bg-valle-primary rounded-full flex items-center justify-center mx-auto mb-3">
-              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
-              </svg>
-            </div>
-            <div class="font-semibold text-stone-900">Dedicación</div>
-          </div>
-
-          <div class="text-center">
-            <div class="w-16 h-16 bg-cereza-primary rounded-full flex items-center justify-center mx-auto mb-3">
-              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
-              </svg>
-            </div>
-            <div class="font-semibold text-stone-900">Raíces</div>
-          </div>
-        </div>
-      </div>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-3">
+        {
+          valores.map((v) => (
+            <li class="flex gap-4 rounded-2xl bg-premium p-5 sm:block">
+              <span class="grid size-11 shrink-0 place-items-center rounded-full bg-cereza-primary/10 text-cereza-primary">
+                <Icon name={v.icon} class="size-5" />
+              </span>
+              <div><h3 class="font-serif text-lg font-bold text-tinta sm:mt-4">{v.titulo}</h3>
+              <p class="mt-1 text-sm leading-relaxed text-tinta/65">{v.texto}</p></div>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 </section>

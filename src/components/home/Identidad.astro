@@ -1,107 +1,151 @@
 ---
-const imagenes = [
-  '/carrusel mini/carrmini1.jpg',
-  '/carrusel mini/carrmini2.jpg',
-  '/carrusel mini/carrmini3.jpg',
-  '/carrusel mini/carrmini4.jpg',
-  '/carrusel mini/carrmini5.jpg',
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import post1 from '../../assets/instagram/post-1.jpg';
+import post2 from '../../assets/instagram/post-2.jpg';
+import post3 from '../../assets/instagram/post-3.jpg';
+import post4 from '../../assets/instagram/post-4.jpg';
+import post5 from '../../assets/instagram/post-5.jpg';
+import { SITE } from '../../data/site';
+
+const slides = [
+  { src: post5, alt: 'Dulzura, frescura y tradición: cerezas del Valle del Chubut' },
+  { src: post1, alt: '¿Por qué las cerezas del Valle del Chubut son únicas?' },
+  { src: post2, alt: 'El Valle del Chubut tiene días soleados, noches frescas y agua pura' },
+  { src: post4, alt: 'El agua del río Chubut le da a nuestras cerezas frescura y sabor' },
+  { src: post3, alt: 'Suelo rico en nutrientes y cuidado artesanal' },
 ];
 ---
 
-<section class="section-padding bg-stone-50">
-  <div class="container-custom">
-    <div class="grid md:grid-cols-2 gap-12 items-center">
-      <!-- Image Carousel -->
-      <div class="relative">
-        <div class="rounded-2xl shadow-2xl overflow-hidden relative h-[400px] md:h-[500px] bg-valle-primary" id="identidad-carousel">
-          {imagenes.map((img, index) => (
-            <img 
-              src={img}
-              alt={`Valle del Chubut ${index + 1}`}
-              class={`absolute inset-0 w-full h-full object-contain transition-opacity duration-700 ${index === 0 ? 'opacity-100' : 'opacity-0'}`}
-              data-carousel-img={index}
+<section id="identidad" class="section-padding bg-premium">
+  <div class="container-custom grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+    <!-- Carrusel -->
+    <div class="reveal relative mx-auto w-full max-w-[34rem] pb-8 lg:pb-0">
+      <div
+        class="relative aspect-square overflow-hidden rounded-[1.75rem] bg-valle-dark shadow-[0_40px_80px_-40px_rgb(31_20_22/0.5)]"
+        id="identidad-carousel"
+        aria-roledescription="carrusel"
+        aria-label="Publicaciones de Puente Colgante"
+      >
+        {
+          slides.map((s, i) => (
+            <Image
+              src={s.src}
+              alt={s.alt}
+              widths={[480, 720, 1080]}
+              sizes="(min-width: 1024px) 34rem, 92vw"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              class:list={['slide absolute inset-0 h-full w-full object-cover transition-opacity duration-700', i === 0 ? 'opacity-100' : 'opacity-0']}
+              data-slide={i}
+              aria-hidden={i === 0 ? 'false' : 'true'}
             />
-          ))}
-          
-          <!-- Indicadores -->
-          <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-            {imagenes.map((_, index) => (
-              <button
-                class={`w-2 h-2 rounded-full transition-all ${index === 0 ? 'bg-white w-6' : 'bg-white/50'}`}
-                data-indicator={index}
-                aria-label={`Ir a imagen ${index + 1}`}
-              />
-            ))}
-          </div>
+          ))
+        }
+      </div>
+
+      <!-- Controles -->
+      <div class="mt-5 flex items-center justify-between gap-4">
+        <div class="flex gap-1" role="tablist" aria-label="Elegir imagen">
+          {
+            slides.map((_, i) => (
+              <button type="button" class="dot grid h-8 w-6 place-items-center" data-dot={i} aria-label={`Imagen ${i + 1}`} aria-selected={i === 0 ? 'true' : 'false'} role="tab">
+                <span class="block h-1 w-4 rounded-full bg-tinta/20 transition-all duration-300" />
+              </button>
+            ))
+          }
         </div>
-        
-        <div class="absolute -bottom-6 -right-6 bg-cereza-primary text-white p-6 rounded-xl shadow-xl">
-          <div class="text-sm">Desde el año</div>
-            <div class="font-serif font-bold text-3xl">2000</div>
-          
+        <div class="flex gap-2">
+          <button type="button" data-prev class="grid size-11 place-items-center rounded-full border border-tinta/15 transition hover:border-tinta hover:bg-tinta hover:text-white" aria-label="Anterior">
+            <Icon name="chevronLeft" class="size-5" />
+          </button>
+          <button type="button" data-next class="grid size-11 place-items-center rounded-full border border-tinta/15 transition hover:border-tinta hover:bg-tinta hover:text-white" aria-label="Siguiente">
+            <Icon name="chevronRight" class="size-5" />
+          </button>
         </div>
       </div>
 
-      <!-- Content -->
-      <div>
-        <h2 class="font-serif font-bold text-4xl md:text-5xl mb-6 text-stone-900">
-          Trelew es paciencia, raíces profundas y mirada al futuro
-        </h2>
-        <p class="text-lg text-stone-600 leading-relaxed">
-          Así trabajamos en Puente Colgante: con el corazón en la tierra y los ojos en el mundo.
+      <div class="absolute -top-5 right-5 rounded-2xl bg-cereza-primary px-5 py-4 text-white shadow-xl sm:-right-5">
+        <span class="block text-[0.7rem] uppercase tracking-[0.2em] text-white/75">Desde</span>
+        <span class="block font-serif text-3xl font-bold leading-none">{SITE.fundacion}</span>
+      </div>
+    </div>
+
+    <!-- Texto -->
+    <div class="reveal" style="--delay:120ms">
+      <p class="eyebrow mb-5">Nuestra identidad</p>
+      <h2 class="heading-2 text-tinta">Trelew es paciencia, raíces profundas y mirada al futuro</h2>
+      <div class="mt-7 space-y-5 text-lg leading-relaxed text-tinta/75 text-pretty">
+        <p>
+          Así trabajamos en Puente Colgante: con el corazón en la tierra y los ojos en el mundo. Sin apuro, haciendo las cosas
+          bien, con la misma calma y el mismo compromiso que nos enseñó el Valle.
+        </p>
+        <p>
+          Mientras muchos miran hacia otros rumbos, nosotros elegimos seguir apostando por esta tierra. Porque acá crecimos,
+          trabajamos y aprendimos que el valor está en quedarse.
         </p>
       </div>
+      <blockquote class="mt-8 border-l-2 border-cereza-primary pl-6 font-serif text-2xl italic leading-snug text-tinta">
+        “Lo nuestro no solo da fruto… también da raíces.”
+      </blockquote>
+      <a href="/nosotros" class="link-arrow mt-9">
+        Conocé nuestra historia <Icon name="arrowRight" class="size-4" />
+      </a>
     </div>
   </div>
 </section>
 
 <script>
-  const carousel = document.getElementById('identidad-carousel');
-  const images = carousel?.querySelectorAll('[data-carousel-img]');
-  const indicators = carousel?.querySelectorAll('[data-indicator]');
-  let currentIndex = 0;
-  const intervalTime = 4000; // 4 segundos
+  const root = document.getElementById('identidad-carousel');
+  if (root) {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const wrap = root.parentElement!;
+    const dots = [...wrap.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 0;
+    let timer: number | undefined;
 
-  function showImage(index: number) {
-    if (!images || !indicators) return;
+    const show = (i: number) => {
+      current = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        s.classList.toggle('opacity-100', k === current);
+        s.classList.toggle('opacity-0', k !== current);
+        s.setAttribute('aria-hidden', String(k !== current));
+      });
+      dots.forEach((d, k) => {
+        d.setAttribute('aria-selected', String(k === current));
+        const bar = d.firstElementChild as HTMLElement;
+        bar.classList.toggle('w-8', k === current);
+        bar.classList.toggle('bg-cereza-primary', k === current);
+        bar.classList.toggle('w-4', k !== current);
+        bar.classList.toggle('bg-tinta/20', k !== current);
+      });
+    };
 
-    // Ocultar todas las imágenes
-    images.forEach(img => {
-      img.classList.remove('opacity-100');
-      img.classList.add('opacity-0');
+    const play = () => {
+      if (reduce) return;
+      stop();
+      timer = window.setInterval(() => show(current + 1), 5000);
+    };
+    const stop = () => window.clearInterval(timer);
+
+    dots.forEach((d, k) => d.addEventListener('click', () => { show(k); play(); }));
+    wrap.querySelector('[data-prev]')?.addEventListener('click', () => { show(current - 1); play(); });
+    wrap.querySelector('[data-next]')?.addEventListener('click', () => { show(current + 1); play(); });
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', play);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : play()));
+
+    // Swipe en mobile
+    let x0: number | null = null;
+    root.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+    root.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) { show(current + (dx < 0 ? 1 : -1)); play(); }
+      x0 = null;
     });
 
-    // Mostrar imagen actual
-    images[index].classList.remove('opacity-0');
-    images[index].classList.add('opacity-100');
-
-    // Actualizar indicadores
-    indicators.forEach((indicator, i) => {
-      if (i === index) {
-        indicator.classList.add('bg-white', 'w-6');
-        indicator.classList.remove('bg-white/50');
-      } else {
-        indicator.classList.remove('bg-white', 'w-6');
-        indicator.classList.add('bg-white/50');
-      }
-    });
-  }
-
-  function nextImage() {
-    currentIndex = (currentIndex + 1) % (images?.length || 1);
-    showImage(currentIndex);
-  }
-
-  // Click en indicadores
-  indicators?.forEach((indicator, index) => {
-    indicator.addEventListener('click', () => {
-      currentIndex = index;
-      showImage(currentIndex);
-    });
-  });
-
-  // Auto-avance
-  if (images && images.length > 1) {
-    setInterval(nextImage, intervalTime);
+    show(0);
+    play();
   }
 </script>
