@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from '../ui/Icon.astro';
+import SelloGiratorio from '../ui/SelloGiratorio.astro';
 import post1 from '../../assets/instagram/post-1.jpg';
 import post2 from '../../assets/instagram/post-2.jpg';
 import post3 from '../../assets/instagram/post-3.jpg';
@@ -64,10 +65,12 @@ const slides = [
         </div>
       </div>
 
-      <div class="absolute -top-5 right-5 rounded-2xl bg-cereza-primary px-5 py-4 text-white shadow-xl sm:-right-5">
-        <span class="block text-[0.7rem] uppercase tracking-[0.2em] text-white/75">Desde</span>
-        <span class="block font-serif text-3xl font-bold leading-none">{SITE.fundacion}</span>
-      </div>
+      <SelloGiratorio
+        texto="VALLE DEL CHUBUT · DESDE 2000 · EL SABOR DE TRELEW · "
+        video="/videos/hero-cerezas.mp4"
+        poster="/videos/hero-cerezas.jpg"
+        class="absolute -top-10 right-2 z-10 size-28 sm:-right-8 sm:size-36 lg:size-40"
+      />
     </div>
 
     <!-- Texto -->

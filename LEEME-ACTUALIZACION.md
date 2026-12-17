@@ -1,4 +1,4 @@
-# Puente Colgante — Actualización v5
+# Puente Colgante — Actualización v7
 
 ## Cómo instalar (5 minutos)
 
@@ -12,24 +12,13 @@
 
 > El video original `vidcer2.mp4` (37 MB) ya no va en el proyecto. Guardalo aparte si lo querés: de ahí salieron los 4 clips de variedades (~250 KB cada uno).
 
-## Novedades v5 — cuatro estilos de hero
+## Novedades v7
 
-Elegí el estilo en `src/pages/index.astro`:
-
-```astro
-<Hero variante="triptico" />   <!-- triptico | cinta | cine | abanico -->
-```
-
-| Variante | Cómo se ve |
-|---|---|
-| `triptico` (por defecto) | Tres columnas de borde a borde (rama, chacra, cosecha) que entran como un telón. |
-| `cinta` | Título grande + tira de fotos y videos que se desplaza sola (pausa al pasar el mouse). |
-| `cine` | Foto del cerezal a pantalla completa con zoom lento + burbuja de video con texto que gira. |
-| `abanico` | Tarjetas que suben y se abren en abanico, con parallax. |
-
-Cada estilo es un archivo en `src/components/home/hero/`. Cuando elijas, podés borrar los otros tres y sus imports en `Hero.astro`.
-
-Videos: `hero-ramas-v.mp4` y `hero-cerezas-v.mp4` (tríptico), `hero-ramas.mp4` y `hero-cerezas.mp4` (cinta, cine y abanico). Todos con loop sin salto.
+- Hero definitivo: **tríptico** (rama · chacra · cosecha a pantalla completa). Se borraron las otras variantes y sus videos.
+- Nuevo componente **`src/components/ui/SelloGiratorio.astro`**: sello circular con texto que gira y un centro (video, imagen o logo).
+  - En *Identidad*, reemplaza al cartel "Desde 2000": "VALLE DEL CHUBUT · DESDE 2000 · EL SABOR DE TRELEW" con video de cerezas.
+  - En *ChocoCerezas*: "CHOCOCEREZAS · HECHAS EN TRELEW · PUENTE COLGANTE" con el logo.
+  - Para sumarlo en otro lado: `<SelloGiratorio texto="..." video="/videos/hero-cerezas.mp4" class="absolute ... size-36" />` (o `src="/img/..."`, o `imagen={importDeAssets}`; `fondo="transparente"` para usarlo sobre fotos).
 
 ## Dónde se edita todo
 

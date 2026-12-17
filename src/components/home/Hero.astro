@@ -1,25 +1,6 @@
 ---
-/**
- * Hero de la home. Elegí el estilo cambiando `variante` en src/pages/index.astro:
- *  - 'triptico' → tres columnas de la chacra a pantalla completa, texto encima
- *  - 'cinta'    → título grande + tira de fotos y videos que se desplaza sola
- *  - 'cine'     → foto del cerezal a pantalla completa + burbuja de video
- *  - 'abanico'  → tarjetas que se abren en abanico
- * Cuando el cliente elija, se pueden borrar los archivos de hero/ que no se usen.
- */
+// Hero de la home: estilo "tríptico" (tres columnas de la chacra a pantalla completa).
 import HeroTriptico from './hero/HeroTriptico.astro';
-import HeroCinta from './hero/HeroCinta.astro';
-import HeroCine from './hero/HeroCine.astro';
-import HeroAbanico from './hero/HeroAbanico.astro';
-
-interface Props {
-  variante?: 'triptico' | 'cinta' | 'cine' | 'abanico';
-}
-
-const { variante = 'triptico' } = Astro.props;
 ---
 
-{variante === 'triptico' && <HeroTriptico />}
-{variante === 'cinta' && <HeroCinta />}
-{variante === 'cine' && <HeroCine />}
-{variante === 'abanico' && <HeroAbanico />}
+<HeroTriptico />

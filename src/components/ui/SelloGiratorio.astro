@@ -1,0 +1,66 @@
+---
+/**
+ * Sello circular con texto que gira y un centro (video, imagen o logo).
+ * Uso: <SelloGiratorio texto="VALLE DEL CHUBUT · DESDE 2000 ·" video="/videos/hero-cerezas.mp4" class="absolute ... size-36" />
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  texto: string;
+  video?: string;
+  poster?: string;
+  imagen?: ImageMetadata;
+  /** Imagen desde /public (por ejemplo, el logo) */
+  src?: string;
+  alt?: string;
+  /** 'oscuro' = disco vino detrás (para fondos claros) · 'transparente' = solo texto (sobre fotos) */
+  fondo?: 'oscuro' | 'transparente';
+  class?: string;
+}
+
+const { texto, video, poster, imagen, src, alt = '', fondo = 'oscuro', class: className = '' } = Astro.props;
+const id = `sello-${Math.random().toString(36).slice(2, 8)}`;
+// Si viene posicionado desde afuera (absolute/fixed), no le agregamos relative
+const posicion = /\b(absolute|fixed)\b/.test(className) ? '' : 'relative';
+---
+
+<div class:list={['sello shrink-0', posicion, className]}>
+  {fondo === 'oscuro' && <div class="absolute inset-0 rounded-full bg-vino shadow-[0_20px_40px_-15px_rgb(43_10_17/0.6)] ring-1 ring-white/10" />}
+  <svg viewBox="0 0 200 200" class="orbit absolute inset-0 h-full w-full" aria-hidden="true">
+    <defs>
+      <path id={id} d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"></path>
+    </defs>
+    <text>
+      <textPath href={`#${id}`} textLength="500" lengthAdjust="spacing">{texto}</textPath>
+    </text>
+  </svg>
+  <div class="absolute inset-[20%] overflow-hidden rounded-full bg-noche ring-2 ring-white/25">
+    {
+      video ? (
+        <video class="h-full w-full object-cover" src={video} poster={poster} autoplay muted loop playsinline preload="none" data-inview aria-hidden="true" />
+      ) : imagen ? (
+        <Image src={imagen} alt={alt} widths={[160, 320]} sizes="160px" class="h-full w-full object-cover" />
+      ) : src ? (
+        <img src={src} alt={alt} class="h-full w-full object-cover" loading="lazy" />
+      ) : null
+    }
+  </div>
+</div>
+
+<style>
+  .orbit {
+    animation: sello-spin 24s linear infinite;
+  }
+  .orbit text {
+    fill: rgb(255 255 255 / 0.92);
+    font: 600 13.5px var(--font-sans);
+    letter-spacing: 0.16em;
+  }
+  @keyframes sello-spin {
+    to { transform: rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orbit { animation: none; }
+  }
+</style>
