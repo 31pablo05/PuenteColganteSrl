@@ -1,0 +1,100 @@
+---
+// Variante "tríptico": tres columnas de la chacra, de borde a borde, con el texto encima.
+import { Image } from 'astro:assets';
+import HeroCopy from './HeroCopy.astro';
+import julioCerezal from '../../../assets/fotos/julio-cerezal.jpg';
+import { aniosTrayectoria } from '../../../data/site';
+
+const cols = [
+  { tipo: 'video', src: '/videos/hero-ramas-v.mp4', poster: '/videos/hero-ramas-v.jpg', label: 'La rama' },
+  { tipo: 'img', src: julioCerezal, alt: 'Julio recorriendo las hileras del cerezal', label: 'La chacra' },
+  { tipo: 'video', src: '/videos/hero-cerezas-v.mp4', poster: '/videos/hero-cerezas-v.jpg', label: 'La cosecha' },
+] as const;
+---
+
+<section data-hero="triptico" class="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-noche text-white">
+  <!-- Columnas -->
+  <div class="absolute inset-0 -z-10 grid gap-[3px] bg-noche md:grid-cols-3">
+    {
+      cols.map((c, i) => (
+        <div class:list={['col relative overflow-hidden', i !== 0 && 'max-md:hidden']} style={`--i:${i}`}>
+          {c.tipo === 'video' ? (
+            <video
+              class="h-full w-full object-cover"
+              src={c.src}
+              poster={c.poster}
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              data-inview
+              aria-hidden="true"
+            />
+          ) : (
+            <Image src={c.src} alt={c.alt} widths={[480, 720, 959]} sizes="(min-width: 768px) 34vw, 100vw" loading="eager" class="kb h-full w-full object-cover object-[50%_62%]" />
+          )}
+          <span class="label absolute left-5 top-28 hidden items-center gap-2 rounded-full bg-black/40 px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur md:flex lg:top-32">
+            <span class="font-serif text-sm normal-case italic tracking-normal text-cereza-light">0{i + 1}</span> {c.label}
+          </span>
+        </div>
+      ))
+    }
+  </div>
+
+  <!-- Overlays -->
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-black/15" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-56 bg-gradient-to-b from-noche/85 via-noche/40 to-transparent" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[78%] bg-gradient-to-t from-vino via-vino/75 to-transparent" aria-hidden="true"></div>
+
+  <!-- Texto -->
+  <div class="container-custom pb-14 pt-40 lg:pb-20">
+    <div class="grid items-end gap-10 lg:grid-cols-[1fr_auto]">
+      <HeroCopy titleClass="max-w-4xl lg:text-[clamp(3rem,5.4vw,5.4rem)]" />
+      <dl class="anim-in hidden gap-6 border-l border-white/20 pl-8 lg:grid" style="--delay:420ms">
+        <div class="flex flex-col-reverse">
+          <dt class="text-xs uppercase tracking-[0.16em] text-white/60">Productores</dt>
+          <dd class="font-serif text-4xl font-bold">12</dd>
+        </div>
+        <div class="flex flex-col-reverse">
+          <dt class="text-xs uppercase tracking-[0.16em] text-white/60">Continentes</dt>
+          <dd class="font-serif text-4xl font-bold">3</dd>
+        </div>
+        <div class="flex flex-col-reverse">
+          <dt class="text-xs uppercase tracking-[0.16em] text-white/60">Años</dt>
+          <dd class="font-serif text-4xl font-bold">+{aniosTrayectoria()}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Entrada tipo telón: cada columna se descubre de abajo hacia arriba */
+  .col {
+    animation: curtain 1.4s cubic-bezier(0.77, 0, 0.18, 1) both;
+    animation-delay: calc(var(--i) * 160ms);
+  }
+  @keyframes curtain {
+    from { clip-path: inset(100% 0 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  .label {
+    animation: fade 0.8s ease-out both;
+    animation-delay: calc(1100ms + var(--i) * 160ms);
+  }
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  .kb {
+    animation: kb 18s ease-in-out infinite alternate;
+  }
+  @keyframes kb {
+    from { transform: scale(1.02); }
+    to { transform: scale(1.14); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .col, .label, .kb { animation: none; }
+  }
+</style>

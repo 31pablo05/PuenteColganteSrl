@@ -1,0 +1,74 @@
+---
+// Variante "cine": foto del cerezal a pantalla completa con zoom lento y burbuja de video con texto que gira.
+import { Image } from 'astro:assets';
+import HeroCopy from './HeroCopy.astro';
+import julioCerezal from '../../../assets/fotos/julio-cerezal.jpg';
+---
+
+<section data-hero="cine" class="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-noche text-white lg:items-center">
+  <Image
+    src={julioCerezal}
+    alt="Julio recorriendo las hileras del cerezal en el Valle del Chubut"
+    widths={[640, 959]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+    class="bg-photo absolute inset-0 -z-10 h-full w-full object-cover object-[50%_58%]"
+  />
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-vino via-vino/70 to-vino/25 lg:bg-gradient-to-r lg:from-noche lg:via-noche/70 lg:to-transparent" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden h-1/2 bg-gradient-to-t from-vino/80 to-transparent lg:block" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-44 bg-gradient-to-b from-black/55 to-transparent" aria-hidden="true"></div>
+
+  <div class="container-custom pb-14 pt-48 lg:pb-24 lg:pt-36">
+    <HeroCopy titleClass="max-w-3xl lg:text-[clamp(3rem,5.6vw,5.6rem)]" />
+  </div>
+
+  <!-- Burbuja de video con texto circular -->
+  <div class="bubble anim-in absolute right-5 top-28 size-28 sm:right-8 sm:size-36 lg:bottom-14 lg:right-[max(2.5rem,calc((100vw-1240px)/2+2.5rem))] lg:top-auto lg:size-48" style="--delay:600ms">
+    <svg viewBox="0 0 200 200" class="orbit absolute inset-0 h-full w-full" aria-hidden="true">
+      <defs>
+        <path id="hero-cine-ring" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"></path>
+      </defs>
+      <text>
+        <textPath href="#hero-cine-ring" textLength="525">VALLE DEL CHUBUT · DESDE 2000 · EL SABOR DE TRELEW · </textPath>
+      </text>
+    </svg>
+    <video
+      class="absolute inset-[17%] h-[66%] w-[66%] rounded-full object-cover ring-2 ring-white/20"
+      src="/videos/hero-cerezas.mp4"
+      poster="/videos/hero-cerezas.jpg"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      data-inview
+      aria-hidden="true"
+    ></video>
+  </div>
+</section>
+
+<style>
+  .bg-photo {
+    animation: kb 22s ease-in-out infinite alternate;
+    transform-origin: 50% 60%;
+  }
+  @keyframes kb {
+    from { transform: scale(1.04); }
+    to { transform: scale(1.16); }
+  }
+  .orbit {
+    animation: spin 26s linear infinite;
+  }
+  .orbit text {
+    fill: rgb(255 255 255 / 0.85);
+    font: 600 13px var(--font-sans);
+    letter-spacing: 0.18em;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bg-photo, .orbit { animation: none; }
+  }
+</style>

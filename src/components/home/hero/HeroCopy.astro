@@ -1,0 +1,53 @@
+---
+// Texto compartido por todas las variantes del hero: temporada, título, bajada y botones.
+import Icon from '../../ui/Icon.astro';
+import { SITE, enTemporada, etiquetaTemporada } from '../../../data/site';
+
+interface Props {
+  align?: 'left' | 'center';
+  class?: string;
+  /** Clases extra para el h1 (por ejemplo, otro tamaño) */
+  titleClass?: string;
+}
+
+const { align = 'left', class: className = '', titleClass = '' } = Astro.props;
+const center = align === 'center';
+const activa = enTemporada();
+const temporada = etiquetaTemporada();
+---
+
+<div class:list={['hero-copy relative z-10', center && 'text-center', className]}>
+  <div class:list={['anim-in mb-6 flex', center && 'justify-center']} style="--delay:60ms">
+    <span
+      data-temporada="activa"
+      hidden={!activa}
+      class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/20 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur"
+    >
+      <span class="pulse-dot size-2 rounded-full bg-valle-soft text-valle-soft"></span>
+      Temporada {temporada} · ya estamos cosechando
+    </span>
+    <span
+      data-temporada="proxima"
+      hidden={activa}
+      class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/20 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur"
+    >
+      <Icon name="calendar" class="size-3.5" /> Próxima cosecha: {SITE.temporadaTexto.toLowerCase()}
+    </span>
+  </div>
+
+  <h1 class:list={['anim-in heading-display', center && 'mx-auto', titleClass]} style="--delay:140ms">
+    Las cerezas más ricas <em class="whitespace-nowrap font-semibold text-cereza-light">del mundo</em> nacen en Trelew
+  </h1>
+
+  <p class:list={['anim-in mt-5 max-w-xl text-base leading-relaxed text-white/80 text-pretty sm:text-lg', center && 'mx-auto']} style="--delay:240ms">
+    Productores familiares del Valle del Chubut desde {SITE.fundacion}. De nuestra chacra a tu mesa y a los mercados de Europa,
+    Asia y América.
+  </p>
+
+  <div class:list={['anim-in mt-7 flex flex-wrap gap-3', center && 'justify-center']} style="--delay:320ms">
+    <a href="#puntos-venta" class="btn btn-primary max-sm:px-5 max-sm:text-sm">
+      Dónde comprar <Icon name="arrowRight" class="btn-arrow size-4" />
+    </a>
+    <a href="/nosotros" class="btn btn-ghost-light max-sm:px-5 max-sm:text-sm">Nuestra historia</a>
+  </div>
+</div>

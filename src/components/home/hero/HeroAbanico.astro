@@ -1,0 +1,226 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../../ui/Icon.astro';
+import ramaCerezas from '../../../assets/fotos/rama-cerezas.jpg';
+import julioCerezal from '../../../assets/fotos/julio-cerezal.jpg';
+import cosechaMano from '../../../assets/fotos/cosecha-mano.jpg';
+import { SITE, enTemporada, etiquetaTemporada } from '../../../data/site';
+
+const activa = enTemporada();
+const temporada = etiquetaTemporada();
+
+/**
+ * Abanico de tarjetas.
+ * x: desplazamiento horizontal (en anchos de la tarjeta central) · r: rotación · y: bajada (% de su alto)
+ * w: escala del ancho · d: profundidad (orden de entrada y parallax) · mobile: visible en mobile
+ */
+const cards = [
+  { tipo: 'img', src: ramaCerezas, alt: 'Rama de cerezo cargada de fruta', x: -2.05, r: -13, y: 22, w: 0.7, d: 2, mobile: false },
+  { tipo: 'img', src: julioCerezal, alt: 'Julio recorriendo las hileras del cerezal', x: -1.08, r: -6.5, y: 8, w: 0.86, d: 1, mobile: true, chip: 'En la chacra', zoom: true },
+  { tipo: 'video', src: '/videos/hero-ramas.mp4', poster: '/videos/hero-ramas.jpg', x: 0, r: 0, y: 0, w: 1, d: 0, mobile: true },
+  { tipo: 'video', src: '/videos/hero-cerezas.mp4', poster: '/videos/hero-cerezas.jpg', x: 1.08, r: 6.5, y: 8, w: 0.86, d: 1, mobile: true, chip: 'Recién cosechadas' },
+  { tipo: 'img', src: cosechaMano, alt: 'Cerezas en la mano', x: 2.05, r: 13, y: 22, w: 0.7, d: 2, mobile: false },
+] as const;
+---
+
+<section data-hero="abanico" class="hero relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-vino text-white">
+  <!-- Fondo -->
+  <div class="hero-bg pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="grain pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <!-- Texto (centrado en el espacio libre entre el header y el abanico) -->
+  <div class="min-h-24 flex-1 sm:min-h-28" aria-hidden="true"></div>
+  <div class="hero-copy container-custom relative z-10 text-center">
+    <div class="anim-in mb-6 flex justify-center" style="--delay:60ms">
+      <span
+        data-temporada="activa"
+        hidden={!activa}
+        class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur"
+      >
+        <span class="pulse-dot size-2 rounded-full bg-valle-soft text-valle-soft"></span>
+        Temporada {temporada} · ya estamos cosechando
+      </span>
+      <span
+        data-temporada="proxima"
+        hidden={activa}
+        class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur"
+      >
+        <Icon name="calendar" class="size-3.5" /> Próxima cosecha: {SITE.temporadaTexto.toLowerCase()}
+      </span>
+    </div>
+
+    <h1 class="anim-in heading-display mx-auto max-w-6xl text-wrap lg:text-[clamp(3rem,5.3vw,4.75rem)]" style="--delay:140ms">
+      Las cerezas más ricas <em class="whitespace-nowrap font-semibold text-cereza-light">del mundo</em><br class="hidden md:block" />
+      nacen en Trelew
+    </h1>
+
+    <p class="anim-in mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/75 text-pretty sm:text-lg" style="--delay:240ms">
+      Productores familiares del Valle del Chubut desde {SITE.fundacion}. De nuestra chacra a tu mesa y a los mercados de
+      Europa, Asia y América.
+    </p>
+
+    <div class="anim-in mt-7 flex flex-wrap justify-center gap-3" style="--delay:320ms">
+      <a href="#puntos-venta" class="btn btn-primary max-sm:px-5 max-sm:text-sm">
+        Dónde comprar <Icon name="arrowRight" class="btn-arrow size-4" />
+      </a>
+      <a href="/nosotros" class="btn btn-ghost-light max-sm:px-5 max-sm:text-sm">Nuestra historia</a>
+    </div>
+  </div>
+
+  <!-- Abanico -->
+  <div class="min-h-10 flex-1 sm:min-h-14" aria-hidden="true"></div>
+  <div class="fan relative w-full" aria-label="Imágenes de la chacra">
+    {
+      cards.map((c, i) => (
+        <figure
+          class:list={['card', !c.mobile && 'card-outer']}
+          style={`--x:${c.x};--r:${c.r}deg;--y:${c.y}%;--w:${c.w};--d:${c.d};--z:${10 - c.d};`}
+          data-depth={c.d}
+        >
+          <div class="card-inner">
+            {c.tipo === 'video' ? (
+              <video
+                class="h-full w-full object-cover"
+                src={c.src}
+                poster={c.poster}
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                data-inview
+                aria-hidden="true"
+              />
+            ) : (
+              <Image
+                src={c.src}
+                alt={c.alt}
+                widths={[240, 360, 540]}
+                sizes="(min-width: 768px) 18vw, 40vw"
+                loading="eager"
+                class:list={['h-full w-full object-cover', c.zoom && 'kenburns']}
+              />
+            )}
+            {'chip' in c && c.chip && (
+              <figcaption class="absolute left-3 top-3 hidden md:inline-flex items-center gap-1.5 rounded-full bg-black/40 px-3 py-1.5 text-[0.7rem] font-semibold text-white backdrop-blur">
+                <Icon name="pin" class="size-3.5 text-cereza-light" /> {c.chip}
+              </figcaption>
+            )}
+          </div>
+        </figure>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .hero-bg {
+    background:
+      radial-gradient(48rem 30rem at 50% 88%, rgb(181 0 26 / 0.55), transparent 70%),
+      radial-gradient(30rem 22rem at 12% 20%, rgb(119 7 29 / 0.55), transparent 70%),
+      radial-gradient(30rem 22rem at 90% 25%, rgb(11 97 48 / 0.18), transparent 70%);
+  }
+
+
+  /* ── Abanico ─────────────────────────────── */
+  .fan {
+    --card: clamp(160px, min(21vw, 42svh), 420px);
+    --spread: 1;
+    height: calc(var(--card) * 1.333 * 0.74);
+  }
+  /* Mobile y pantallas verticales: 3 tarjetas más grandes */
+  @media (max-width: 767px), (max-aspect-ratio: 4/5) {
+    .fan {
+      --card: min(56vw, 46svh);
+      --spread: 0.62;
+      height: calc(var(--card) * 1.333 * 0.72);
+    }
+    .card-outer {
+      display: none;
+    }
+  }
+
+  .card {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: calc(var(--card) * var(--w));
+    aspect-ratio: 3 / 4;
+    margin: 0;
+    z-index: var(--z);
+    transform-origin: 50% 100%;
+    transform: translateX(calc(-50% + var(--x) * var(--spread) * var(--card))) translateY(var(--y)) rotate(var(--r));
+    animation: fan-in 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(380ms + var(--d) * 140ms);
+    will-change: transform, translate;
+  }
+
+  .card-inner {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: clamp(1rem, 1.6vw, 1.6rem);
+    background: var(--color-noche);
+    box-shadow:
+      0 40px 70px -25px rgb(0 0 0 / 0.75),
+      inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+
+  @keyframes fan-in {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(55%) rotate(0deg);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(calc(-50% + var(--x) * var(--spread) * var(--card))) translateY(var(--y)) rotate(var(--r));
+    }
+  }
+
+  .kenburns {
+    animation: kenburns 16s ease-in-out infinite alternate;
+    transform-origin: 55% 40%;
+  }
+  @keyframes kenburns {
+    from { transform: scale(1); }
+    to { transform: scale(1.14); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card { animation: none; }
+    .kenburns { animation: none; }
+  }
+</style>
+
+<script>
+  // Parallax suave: al bajar, las tarjetas suben a distinta velocidad y el texto se desvanece.
+  const hero = document.querySelector<HTMLElement>('[data-hero="abanico"]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (hero && !reduce) {
+    const cards = [...hero.querySelectorAll<HTMLElement>('.card')];
+    const copy = hero.querySelector<HTMLElement>('.hero-copy');
+    const speed = [0.1, 0.18, 0.28];
+    let ticking = false;
+    const update = () => {
+      const y = Math.min(window.scrollY, hero.offsetHeight);
+      cards.forEach((c) => {
+        c.style.translate = `0 ${-y * speed[Number(c.dataset.depth)]}px`;
+      });
+      if (copy) {
+        copy.style.translate = `0 ${y * 0.25}px`;
+        copy.style.opacity = String(Math.max(0, 1 - y / (hero.offsetHeight * 0.6)));
+      }
+      ticking = false;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+  }
+</script>
