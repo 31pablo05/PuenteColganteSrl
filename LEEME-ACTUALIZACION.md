@@ -1,4 +1,4 @@
-# Puente Colgante — Actualización v7
+# Puente Colgante — Actualización v8
 
 ## Cómo instalar (5 minutos)
 
@@ -11,6 +11,10 @@
 4. Commit + push → Vercel redeploya solo.
 
 > El video original `vidcer2.mp4` (37 MB) ya no va en el proyecto. Guardalo aparte si lo querés: de ahí salieron los 4 clips de variedades (~250 KB cada uno).
+
+## Novedades v8
+
+- Hero tríptico más liviano: sin etiquetas de columna ni columna de datos, bajada de una línea y un degradado suave detrás del texto para que se lea mejor.
 
 ## Novedades v7
 
